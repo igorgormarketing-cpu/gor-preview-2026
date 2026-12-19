@@ -83,10 +83,20 @@
     svg { shape-rendering: geometricPrecision; }
     a { color: inherit; text-decoration: none; }
 
-    /* STATIC LEFT SIDEBAR PANEL */
-    .hud-side-nav {
+    /* STATIC RIGHT SIDEBAR PANEL + TOP-LEFT LOGO PILL */
+    .top-left-logo {
       position: fixed; top: 18px; left: 18px; z-index: 950;
-      width: 268px; max-height: calc(100vh - 36px); overflow-y: auto;
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(8, 13, 32, 0.9);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      padding: 9px 18px; border-radius: 999px;
+      backdrop-filter: blur(14px);
+      font-family: 'Inter', 'Heebo', sans-serif; font-weight: 800; font-size: 0.98rem; color: #fff;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .hud-side-nav {
+      position: fixed; top: 18px; right: 18px; left: auto; z-index: 950;
+      width: 274px; max-height: calc(100vh - 36px); overflow-y: auto;
       background: linear-gradient(165deg, rgba(16, 22, 62, 0.95), rgba(28, 14, 58, 0.95));
       border: 1.5px solid rgba(236, 72, 153, 0.55);
       border-radius: 24px; padding: 18px;
@@ -102,14 +112,15 @@
     }
     .logo-gold { color: var(--amber); }
     .side-quick-actions {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 8px;
       margin-bottom: 14px; padding-bottom: 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
     .quick-pill {
       display: flex; align-items: center; justify-content: center; gap: 5px;
       padding: 8px 6px; border-radius: 12px;
-      font-size: 0.75rem; font-weight: 800; color: #fff;
+      font-size: 0.74rem; font-weight: 800; color: #fff;
+      white-space: nowrap;
       background: rgba(56, 189, 248, 0.18);
       border: 1px solid rgba(56, 189, 248, 0.45);
       transition: transform 0.15s ease, background 0.15s ease;
@@ -280,16 +291,18 @@
     }
 
     .mobile-menu-fab {
-      display: none; position: fixed; top: 14px; left: 14px; z-index: 1050;
+      display: none; position: fixed; top: 14px; right: 14px; z-index: 1050;
       background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899);
       color: #fff; border: 1.5px solid rgba(255,255,255,0.35); padding: 9px 16px; border-radius: 999px;
       font: inherit; font-size: 0.84rem; font-weight: 800;
       box-shadow: 0 10px 26px rgba(236, 72, 153, 0.45); cursor: pointer;
     }
 
-    /* Accessibility Panel (#gorA11yPanel) clean floating modal */
+    #gor-accessibility-widget .accessibility-trigger {
+      bottom: 18px !important; left: 18px !important; right: auto !important;
+    }
     #gorA11yPanel, .accessibility-panel {
-      position: fixed !important; bottom: 76px !important; right: 14px !important; left: auto !important;
+      position: fixed !important; bottom: 76px !important; left: 14px !important; right: auto !important;
       width: min(92vw, 330px) !important; background: rgba(8, 13, 30, 0.97) !important;
       border: 1.5px solid rgba(56, 189, 248, 0.55) !important; border-radius: 20px !important;
       padding: 16px !important; z-index: 1000000 !important;
@@ -302,11 +315,11 @@
     #gorA11yPanel .a11y-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     #gorA11yPanel .a11y-btn { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: #e2e8f0; border-radius: 10px; padding: 8px 6px; font: inherit; font-size: 0.76rem; cursor: pointer; display: flex; align-items: center; gap: 5px; }
 
-    /* COMPACT GLASS STRIP FOOTER (OPTION 1) */
+    /* COMPACT GLASS STRIP FOOTER (CENTERED) */
     .gor-compact-footer {
-      width: min(92vw, 820px);
+      width: min(92vw, 760px);
       margin: 0 auto 90px;
-      padding: 18px 26px;
+      padding: 16px 24px;
       background: rgba(5, 8, 20, 0.94);
       border: 1.5px solid rgba(56, 189, 248, 0.4);
       border-radius: 20px;
@@ -319,13 +332,11 @@
       position: relative;
       z-index: 940;
     }
-    @media (min-width: 1220px) {
-      .gor-compact-footer { margin-left: 310px; width: calc(100% - 350px); max-width: 860px; }
-    }
     .gor-compact-footer .gf-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.84rem; color: #cbd5e1; }
     .gor-compact-footer .gf-links a:hover { color: #38bdf8; }
 
     @media (max-width: 960px) {
+      .top-left-logo { top: 14px; left: 14px; padding: 7px 14px; font-size: 0.86rem; }
       .hud-side-nav { display: none; }
       .hud-side-nav.mobile-open {
         display: block; top: 58px; bottom: auto; left: 10px; right: 10px; width: auto;
@@ -351,6 +362,11 @@
   </style>
 </head>
 <body class="gor-spiral-home">
+
+  <a href="index.html" class="top-left-logo" dir="ltr">
+    <img src="favicon-48x48.png?v=20260918_02" width="26" height="26" alt="GOR MARKETING">
+    <span>GOR <span class="logo-gold">MARKETING</span></span>
+  </a>
 
   <main class="spiral-universe" id="spiralUniverse">
     <div class="spiral-viewport">
@@ -490,7 +506,7 @@
       <span>GOR <span class="logo-gold">MARKETING</span></span>
     </a>
     <div class="side-quick-actions">
-      <a href="tel:0525155598" class="quick-pill">📞 052-515-5598</a>
+      <a href="tel:0525155598" class="quick-pill" dir="ltr"><span>052-515-5598</span><span>📞</span></a>
       <a href="calculator-showcase.html" class="quick-pill pink">🧮 מחשבון ROI</a>
       <a href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%97%D7%97" target="_blank" rel="noopener noreferrer" class="quick-wa">💬 וואטסאפ ישיר לאיגור</a>
     </div>

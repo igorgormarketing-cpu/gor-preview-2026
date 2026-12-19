@@ -23,7 +23,7 @@
     + '  <span>GOR <span class="logo-gold">MARKETING</span></span>'
     + '</a>'
     + '<div class="side-quick-actions">'
-    + '  <a href="tel:0525155598" class="quick-pill">📞 052-515-5598</a>'
+    + '  <a href="tel:0525155598" class="quick-pill" dir="ltr"><span>052-515-5598</span><span>📞</span></a>'
     + '  <a href="' + base + 'calculator-showcase.html" class="quick-pill pink">🧮 מחשבון ROI</a>'
     + '  <a href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%97%D7%97" target="_blank" rel="noopener noreferrer" class="quick-wa">💬 וואטסאפ ישיר לאיגור</a>'
     + '</div>'
@@ -67,6 +67,15 @@
 
   document.body.appendChild(aside);
   document.body.appendChild(fab);
+
+  if (!document.querySelector('.top-left-logo')) {
+    var logoPill = document.createElement('a');
+    logoPill.className = 'top-left-logo';
+    logoPill.href = base + 'index.html';
+    logoPill.setAttribute('dir', 'ltr');
+    logoPill.innerHTML = '<img src="' + base + 'favicon-48x48.png?v=20260918_02" width="26" height="26" alt="GOR MARKETING"><span>GOR <span class="logo-gold">MARKETING</span></span>';
+    document.body.appendChild(logoPill);
+  }
 
   // Inject Compact Glass Strip Footer (Option 1) on all inner pages
   if (!document.body.classList.contains('gor-spiral-home') && !document.querySelector('.gor-compact-footer')) {

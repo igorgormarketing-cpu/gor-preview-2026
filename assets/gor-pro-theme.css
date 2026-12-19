@@ -36,7 +36,8 @@ body {
 
 @media (min-width: 1220px) {
   body:not(.gor-spiral-home) {
-    padding-left: 298px !important;
+    padding-right: 304px !important;
+    padding-left: 0 !important;
   }
 }
 
@@ -119,14 +120,37 @@ footer:not(.gor-compact-footer) {
 .gor-compact-footer .gf-links a:hover { color: #38bdf8; }
 
 /* ============================================================
-   STATIC LEFT SIDEBAR PANEL (IDENTICAL ACROSS ALL PAGES)
+   STATIC RIGHT SIDEBAR PANEL + TOP-LEFT LOGO PILL
    ============================================================ */
-.hud-side-nav {
+.top-left-logo {
   position: fixed;
   top: 18px;
   left: 18px;
   z-index: 9500;
-  width: 268px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(8, 13, 32, 0.9);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  padding: 9px 18px;
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+  font-family: 'Inter', 'Heebo', sans-serif;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.top-left-logo .logo-gold { color: #fbbf24; }
+
+.hud-side-nav {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  left: auto;
+  z-index: 9500;
+  width: 274px;
   max-height: calc(100vh - 36px);
   overflow-y: auto;
   background: linear-gradient(165deg, rgba(16, 22, 62, 0.95), rgba(28, 14, 58, 0.95));
@@ -158,7 +182,7 @@ footer:not(.gor-compact-footer) {
 
 .side-quick-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.15fr 0.85fr;
   gap: 8px;
   margin-bottom: 14px;
   padding-bottom: 12px;
@@ -172,8 +196,9 @@ footer:not(.gor-compact-footer) {
   gap: 4px;
   padding: 8px 6px;
   border-radius: 12px;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 800;
+  white-space: nowrap;
   color: #ffffff !important;
   text-decoration: none !important;
   background: rgba(56, 189, 248, 0.18);
@@ -241,7 +266,8 @@ footer:not(.gor-compact-footer) {
   display: none;
   position: fixed;
   top: 14px;
-  left: 14px;
+  right: 14px;
+  left: auto;
   z-index: 9600;
   background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899);
   color: #ffffff;
@@ -255,12 +281,18 @@ footer:not(.gor-compact-footer) {
   cursor: pointer;
 }
 
-/* Fix #gorA11yPanel (a11y.js) styling & mobile positioning */
+#gor-accessibility-widget .accessibility-trigger {
+  bottom: 18px !important;
+  left: 18px !important;
+  right: auto !important;
+}
+
+/* Fix #gorA11yPanel (a11y.js) styling & positioning */
 #gorA11yPanel, .accessibility-panel {
   position: fixed !important;
   bottom: 82px !important;
-  right: 16px !important;
-  left: auto !important;
+  left: 18px !important;
+  right: auto !important;
   width: min(92vw, 330px) !important;
   background: rgba(8, 13, 30, 0.97) !important;
   border: 1.5px solid rgba(56, 189, 248, 0.55) !important;
