@@ -89,21 +89,21 @@
 
     <!-- AMBIENT MUSIC OPTIONS -->
     <section class="section-box">
-      <span class="opt-badge">מוזיקת רקע נעימה — 3 אפשרויות להאזנה חיה</span>
+      <span class="opt-badge">מוזיקת רקע שמחה וקצבית — 3 אפשרויות להאזנה חיה</span>
       <div class="audio-grid">
         <div class="audio-card" id="aud1">
-          <h3>1. Cosmic Ambient Pad</h3>
-          <p>צליל חללי-רגוע ורחב (C-Major 9) שמתחבר בול לאווירת הספירלה התלת-ממדית.</p>
+          <h3>1. Upbeat Tropical Synth (116 BPM)</h3>
+          <p>מלודיה שמחה במאז'ור, קיק רך ואקורדים חמים שנותנים אנרגיה טובה.</p>
           <button class="play-btn" onclick="toggleAudio(1)">▶ נגן דוגמה 1</button>
         </div>
         <div class="audio-card" id="aud2">
-          <h3>2. Warm Studio Rhodes</h3>
-          <p>אקורדים חמים ועדינים של סטודיו יוקרתי — נעים לאוזן ולא מפריע לקריאה.</p>
+          <h3>2. Happy Nu-Disco Groove (120 BPM)</h3>
+          <p>באסליין קצבי, פלאק שמח וקצב זורם שגורם לאתר להרגיש חי ומודרני.</p>
           <button class="play-btn" onclick="toggleAudio(2)">▶ נגן דוגמה 2</button>
         </div>
         <div class="audio-card" id="aud3">
-          <h3>3. Deep Focus Pulse</h3>
-          <p>פאד הייטקי עם דופק רך ועדין של קצב טכנולוגי מודרני.</p>
+          <h3>3. Bright Tech-Pop Pluck (112 BPM)</h3>
+          <p>ארפג'יו עליז ומבריק עם תוף עדין — קצבי, נעים ולא מעייף.</p>
           <button class="play-btn" onclick="toggleAudio(3)">▶ נגן דוגמה 3</button>
         </div>
       </div>
@@ -177,15 +177,42 @@
 
   <script src="assets/gor-pro-hud.js?v=20261219" defer></script>
   <script>
-    var actx = null, activeMode = 0, nodes = [], pulseTimer = null;
+    var actx = null, activeMode = 0, pulseTimer = null;
     function stopAudio() {
       if (pulseTimer) { clearInterval(pulseTimer); pulseTimer = null; }
-      nodes.forEach(function(n){ try { n.stop(); } catch(e){} });
-      nodes = [];
       document.querySelectorAll('.audio-card').forEach(function(c){
         c.classList.remove('playing');
         c.querySelector('.play-btn').textContent = '▶ נגן דוגמה ' + c.id.replace('aud','');
       });
+    }
+    function playNote(freq, dur, type, vol, filterFreq) {
+      if (!actx) return;
+      var now = actx.currentTime;
+      var osc = actx.createOscillator();
+      var g = actx.createGain();
+      var f = actx.createBiquadFilter();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      f.type = 'lowpass';
+      f.frequency.setValueAtTime(filterFreq || 1800, now);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(vol, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(f); f.connect(g); g.connect(actx.destination);
+      osc.start(now); osc.stop(now + dur + 0.03);
+    }
+    function playKick(vol) {
+      if (!actx) return;
+      var now = actx.currentTime;
+      var osc = actx.createOscillator();
+      var g = actx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(125, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+      g.gain.setValueAtTime(vol, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.connect(g); g.connect(actx.destination);
+      osc.start(now); osc.stop(now + 0.18);
     }
     window.toggleAudio = function(mode) {
       if (activeMode === mode) { stopAudio(); activeMode = 0; return; }
@@ -194,41 +221,28 @@
       if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === 'suspended') actx.resume();
 
-      var master = actx.createGain();
-      master.gain.value = 0.08;
-      var filter = actx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.value = mode === 1 ? 650 : (mode === 2 ? 900 : 520);
-      master.connect(filter);
-      filter.connect(actx.destination);
+      var step = 0;
+      var bpmMs = mode === 1 ? 258 : (mode === 2 ? 250 : 268); // 8th-note groove (~112-120 BPM)
+      var melodies = {
+        1: [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46], // Bright C-Major Tropical
+        2: [329.63, 440.00, 523.25, 659.25, 392.00, 493.88, 587.33, 783.99], // Happy Nu-Disco
+        3: [587.33, 739.99, 880.00, 1174.66, 659.25, 880.00, 987.77, 1174.66] // Bright D-Major Tech-Pop
+      };
+      var basses = {
+        1: [130.81, 0, 130.81, 146.83, 174.61, 0, 196.00, 0],
+        2: [110.00, 220.00, 110.00, 220.00, 130.81, 261.63, 146.83, 293.66],
+        3: [146.83, 0, 146.83, 164.81, 196.00, 0, 220.00, 0]
+      };
 
-      var freqs = mode === 1 ? [130.81, 196.00, 246.94, 293.66] :
-                  mode === 2 ? [174.61, 220.00, 261.63, 329.63] :
-                               [110.00, 164.81, 220.00, 246.94];
-      freqs.forEach(function(f, idx) {
-        var osc = actx.createOscillator();
-        osc.type = mode === 2 ? 'triangle' : 'sine';
-        osc.frequency.value = f;
-        var g = actx.createGain();
-        g.gain.value = 0.22 / (idx + 1);
-        osc.connect(g);
-        g.connect(master);
-        osc.start();
-        nodes.push(osc);
-      });
-
-      if (mode === 3) {
-        pulseTimer = setInterval(function() {
-          if (!actx) return;
-          var o = actx.createOscillator();
-          var g = actx.createGain();
-          o.type = 'sine'; o.frequency.value = 220;
-          g.gain.setValueAtTime(0.06, actx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.6);
-          o.connect(g); g.connect(filter);
-          o.start(); o.stop(actx.currentTime + 0.65);
-        }, 1200);
-      }
+      pulseTimer = setInterval(function() {
+        var idx = step % 8;
+        if (idx % 2 === 0) playKick(mode === 2 ? 0.14 : 0.11);
+        var m = melodies[mode][idx];
+        if (m) playNote(m, 0.22, mode === 2 ? 'triangle' : 'sine', 0.055, mode === 3 ? 2400 : 1700);
+        var b = basses[mode][idx];
+        if (b) playNote(b, 0.24, 'triangle', 0.06, 700);
+        step++;
+      }, bpmMs);
 
       var card = document.getElementById('aud' + mode);
       card.classList.add('playing');

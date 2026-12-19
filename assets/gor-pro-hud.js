@@ -67,4 +67,23 @@
 
   document.body.appendChild(aside);
   document.body.appendChild(fab);
+
+  // Inject Compact Glass Strip Footer (Option 1) on all inner pages
+  if (!document.body.classList.contains('gor-spiral-home') && !document.querySelector('.gor-compact-footer')) {
+    var f = document.createElement('footer');
+    f.className = 'gor-compact-footer';
+    f.innerHTML = ''
+      + '<div style="font-weight:800;color:#fff;" dir="ltr">GOR <span style="color:#fbbf24;">MARKETING</span> © 2026</div>'
+      + '<div class="gf-links">'
+      + '  <a href="' + base + 'websites.html">אתרים</a>'
+      + '  <a href="' + base + 'seo-guide.html">SEO</a>'
+      + '  <a href="' + base + 'apps.html">SaaS</a>'
+      + '  <a href="' + base + 'articles/index.html">מאמרים</a>'
+      + '  <a href="' + base + 'sitemap.html">מפת אתר</a>'
+      + '  <a href="' + base + 'accessibility.html" style="color:#34d399;">נגישות AA</a>'
+      + '  <a href="' + base + 'privacy.html">פרטיות</a>'
+      + '</div>'
+      + '<a href="tel:0525155598" style="font-size:0.86rem;color:#7dd3fc;font-weight:800;">052-515-5598</a>';
+    document.body.appendChild(f);
+  }
 })();
