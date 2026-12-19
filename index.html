@@ -70,7 +70,6 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: 'Heebo', system-ui, -apple-system, sans-serif;
       background: #0b1d48;
@@ -186,7 +185,9 @@
       border-radius: 34px; padding: 34px 42px;
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       will-change: transform, opacity;
-      contain: layout style;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      contain: layout style paint;
       cursor: pointer; user-select: none;
     }
     .spiral-window.is-front {
@@ -264,7 +265,9 @@
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 8px 20px var(--orb-glow, rgba(244, 114, 182, 0.42));
       will-change: transform, opacity;
-      contain: layout style;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      contain: layout style paint;
       pointer-events: none;
     }
     .mini-logo-orb svg { width: 30px; height: 30px; }
@@ -337,6 +340,11 @@
     .gor-compact-footer .gf-links a:hover { color: #38bdf8; }
 
     @media (max-width: 960px) {
+      .top-left-logo, .hud-logo-bar, .hud-side-nav { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+      .spiral-window { width: 92vw; padding: 24px; box-shadow: 0 14px 32px rgba(0,0,0,0.45) !important; }
+      .spiral-window.is-front { box-shadow: 0 18px 40px rgba(0,0,0,0.55), 0 0 24px rgba(56,189,248,0.22) !important; }
+      .mini-logo-orb { width: 54px; height: 54px; border-radius: 15px; box-shadow: none !important; }
+      .mini-logo-orb svg { width: 25px; height: 25px; }
       .top-left-logo { top: 14px; left: 14px; padding: 7px 14px; font-size: 0.86rem; }
       .hud-side-nav { display: none; }
       .hud-side-nav.mobile-open {
@@ -350,7 +358,6 @@
       .hud-side-nav.mobile-open .side-label { grid-column: span 2; margin-bottom: 3px; font-size: 0.64rem; }
       .hud-side-nav.mobile-open .side-btn, .hud-side-nav.mobile-open .side-link { font-size: 0.7rem; padding: 3px 5px; }
       .mobile-menu-fab { display: inline-flex; align-items: center; gap: 6px; }
-      .spiral-window { width: 92vw; padding: 24px; }
       .win-form-grid { grid-template-columns: 1fr; }
       .hud-logo-bar { bottom: 14px; padding: 5px 10px; gap: 4px; max-width: calc(100vw - 128px); overflow: hidden; }
       .bar-logo-btn { width: 24px; height: 24px; }
@@ -607,22 +614,45 @@
 
       var total = windows.length;
       var targetIdx = 0, currentIdx = 0, mx = 0, my = 0;
+      var winW = window.innerWidth;
+      var winH = window.innerHeight;
+      var isMobile = winW < 768;
+      var fullSpreadX = Math.max(isMobile ? 165 : 360, winW * (isMobile ? 0.42 : 0.46));
+      var maxScroll = Math.max(1, universe.offsetHeight - winH);
 
-      window.addEventListener('mousemove', function(e) {
-        mx = (e.clientX / window.innerWidth - 0.5) * 2;
-        my = (e.clientY / window.innerHeight - 0.5) * 2;
-      }, { passive: true });
+      function updateMetrics() {
+        winW = window.innerWidth;
+        winH = window.innerHeight;
+        isMobile = winW < 768;
+        fullSpreadX = Math.max(isMobile ? 165 : 360, winW * (isMobile ? 0.42 : 0.46));
+        maxScroll = Math.max(1, universe.offsetHeight - winH);
+        orbs.forEach(function(o, idx) {
+          if (isMobile && (idx % 2 === 1)) {
+            o.hiddenOnMobile = true;
+            o.el.style.display = 'none';
+          } else {
+            o.hiddenOnMobile = false;
+            o.el.style.display = 'flex';
+          }
+        });
+      }
+      updateMetrics();
+      window.addEventListener('resize', updateMetrics, { passive: true });
+
+      if (!isMobile) {
+        window.addEventListener('mousemove', function(e) {
+          mx = (e.clientX / winW - 0.5) * 2;
+          my = (e.clientY / winH - 0.5) * 2;
+        }, { passive: true });
+      }
 
       function onScroll() {
-        var maxScroll = universe.offsetHeight - window.innerHeight;
-        if (maxScroll <= 0) return;
         targetIdx = Math.max(0, Math.min(1, window.scrollY / maxScroll)) * (total - 1);
       }
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
       window.goToWin = function(idx) {
-        var maxScroll = universe.offsetHeight - window.innerHeight;
         window.scrollTo({ top: (idx / (total - 1)) * maxScroll, behavior: 'smooth' });
       };
 
@@ -639,56 +669,61 @@
       function tick(now) {
         var dt = Math.min(32, now - lastTime);
         lastTime = now;
-        var lerpFactor = 1 - Math.exp(-0.0085 * dt);
+        var lerpFactor = 1 - Math.exp((isMobile ? -0.013 : -0.0085) * dt);
         currentIdx += (targetIdx - currentIdx) * lerpFactor;
         var closest = Math.round(currentIdx);
         var time = now * 0.0007;
-        var isMobile = window.innerWidth < 768;
-        var fullSpreadX = Math.max(360, window.innerWidth * 0.46);
+        var winCull = isMobile ? 1.55 : 2.35;
+        var orbCull = isMobile ? 1.35 : 2.15;
 
-        windows.forEach(function(win, i) {
+        for (var i = 0; i < total; i++) {
+          var win = windows[i];
           var diff = i - currentIdx;
-          if (Math.abs(diff) > 2.35) {
-            if (win.style.visibility !== 'hidden') win.style.visibility = 'hidden';
-            return;
+          if (Math.abs(diff) > winCull) {
+            if (win._vis !== false) { win.style.visibility = 'hidden'; win._vis = false; }
+            continue;
           }
-          if (win.style.visibility !== 'visible') win.style.visibility = 'visible';
+          if (win._vis !== true) { win.style.visibility = 'visible'; win._vis = true; }
 
           var va = diff * 0.98;
-          var x = Math.sin(va) * (isMobile ? 220 : 600) + mx * 14;
-          var y = diff * 410 + my * 10;
-          var z = -Math.abs(diff) * 980;
-          var ry = -Math.sin(va) * 30;
+          var x = Math.sin(va) * (isMobile ? 190 : 600) + mx * 14;
+          var y = diff * (isMobile ? 340 : 410) + my * 10;
+          var z = -Math.abs(diff) * (isMobile ? 760 : 980);
+          var ry = -Math.sin(va) * (isMobile ? 22 : 30);
           var rz = diff * 6;
           var scale = Math.max(0.35, 1 - Math.abs(diff) * 0.24);
           var op = Math.max(0.02, 1 - Math.abs(diff) * 0.48);
+          var zi = Math.round(100 - Math.abs(diff) * 12);
 
           win.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(1) + 'deg) rotateZ(' + rz.toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
-          win.style.opacity = op.toFixed(3);
-          win.style.zIndex = Math.round(100 - Math.abs(diff) * 12);
+          win.style.opacity = op.toFixed(2);
+          if (win._lastZ !== zi) { win.style.zIndex = zi; win._lastZ = zi; }
           if (i === closest && !win.classList.contains('is-front')) win.classList.add('is-front');
           else if (i !== closest && win.classList.contains('is-front')) win.classList.remove('is-front');
-        });
+        }
 
-        orbs.forEach(function(o) {
+        for (var j = 0, olen = orbs.length; j < olen; j++) {
+          var o = orbs[j];
+          if (o.hiddenOnMobile) continue;
           var diff = o.slot - currentIdx;
-          if (Math.abs(diff) > 2.15) {
-            if (o.el.style.visibility !== 'hidden') o.el.style.visibility = 'hidden';
-            return;
+          if (Math.abs(diff) > orbCull) {
+            if (o._vis !== false) { o.el.style.visibility = 'hidden'; o._vis = false; }
+            continue;
           }
-          if (o.el.style.visibility !== 'visible') o.el.style.visibility = 'visible';
+          if (o._vis !== true) { o.el.style.visibility = 'visible'; o._vis = true; }
 
           var sweepAngle = diff * 2.4 + o.lanePhase + time * 0.45;
           var ox = Math.sin(sweepAngle) * fullSpreadX * o.sideDir - mx * 18;
-          var oy = diff * 410 + o.rowY + Math.cos(sweepAngle) * 32;
-          var oz = -Math.abs(diff) * 740 + Math.cos(sweepAngle) * 180 + o.depthJitter;
+          var oy = diff * (isMobile ? 340 : 410) + o.rowY + Math.cos(sweepAngle) * 32;
+          var oz = -Math.abs(diff) * (isMobile ? 580 : 740) + Math.cos(sweepAngle) * 180 + o.depthJitter;
           var oScale = Math.max(0.4, 1.05 - Math.abs(diff) * 0.2);
           var oOp = Math.max(0.03, 1 - Math.abs(diff) * 0.46);
+          var ozi = Math.round(88 - Math.abs(diff) * 12);
 
           o.el.style.transform = 'translate3d(' + ox.toFixed(1) + 'px,' + oy.toFixed(1) + 'px,' + oz.toFixed(1) + 'px) scale(' + oScale.toFixed(2) + ')';
           o.el.style.opacity = oOp.toFixed(2);
-          o.el.style.zIndex = Math.round(88 - Math.abs(diff) * 12);
-        });
+          if (o._lastZ !== ozi) { o.el.style.zIndex = ozi; o._lastZ = ozi; }
+        }
 
         if (closest !== lastClosest) {
           lastClosest = closest;
