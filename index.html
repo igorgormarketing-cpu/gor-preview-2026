@@ -302,6 +302,26 @@
     #gorA11yPanel .a11y-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     #gorA11yPanel .a11y-btn { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: #e2e8f0; border-radius: 10px; padding: 8px 6px; font: inherit; font-size: 0.76rem; cursor: pointer; display: flex; align-items: center; gap: 5px; }
 
+    /* COMPACT GLASS STRIP FOOTER (OPTION 1) */
+    .gor-compact-footer {
+      max-width: 960px;
+      margin: 0 auto 88px;
+      padding: 18px 26px;
+      background: rgba(5, 8, 20, 0.94);
+      border: 1.5px solid rgba(56, 189, 248, 0.4);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      position: relative;
+      z-index: 940;
+    }
+    .gor-compact-footer .gf-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.84rem; color: #cbd5e1; }
+    .gor-compact-footer .gf-links a:hover { color: #38bdf8; }
+
     @media (max-width: 960px) {
       .hud-side-nav { display: none; }
       .hud-side-nav.mobile-open {
@@ -445,6 +465,20 @@
       </div>
     </div>
   </main>
+
+  <footer class="gor-compact-footer">
+    <div style="font-weight:800;color:#fff;" dir="ltr">GOR <span style="color:#fbbf24;">MARKETING</span> © 2026</div>
+    <div class="gf-links">
+      <a href="websites.html">אתרים</a>
+      <a href="seo-guide.html">SEO</a>
+      <a href="apps.html">SaaS</a>
+      <a href="articles/index.html">מאמרים</a>
+      <a href="sitemap.html">מפת אתר</a>
+      <a href="accessibility.html" style="color:#34d399;">נגישות AA</a>
+      <a href="privacy.html">פרטיות</a>
+    </div>
+    <a href="tel:0525155598" style="font-size:0.86rem;color:#7dd3fc;font-weight:800;">052-515-5598</a>
+  </footer>
 
   <!-- STATIC LEFT PANEL: LOGO + PHONE + CALCULATOR + FULL NAVIGATION -->
   <aside class="hud-side-nav" id="sideHud" aria-label="ניווט ראשי קבוע">
