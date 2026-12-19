@@ -168,13 +168,13 @@
     }
     .spiral-window {
       position: absolute;
-      width: min(92vw, 860px);
-      background: rgba(8, 13, 30, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 34px; padding: 44px 50px;
-      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      will-change: transform, opacity, filter;
+      width: min(92vw, 840px);
+      background: linear-gradient(155deg, rgba(10, 16, 38, 0.97), rgba(7, 11, 26, 0.98));
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 34px; padding: 34px 42px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      will-change: transform, opacity;
+      contain: layout style;
       cursor: pointer; user-select: none;
     }
     .spiral-window.is-front {
@@ -219,12 +219,21 @@
     .win-logos { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 16px; }
     .win-logos img { height: 26px; width: auto; filter: brightness(0) invert(1) opacity(0.88); }
     .win-media {
-      width: 100%; border-radius: 18px; overflow: hidden; margin-bottom: 16px;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      max-height: 205px;
+      width: min(100%, 420px);
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      margin: 0 auto 16px;
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
-    .win-media img { width: 100%; height: 205px; object-fit: cover; display: block; }
+    .win-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
 
     /* MINI FORM IN WINDOW 9 */
     .win-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
@@ -234,15 +243,17 @@
       border-radius: 12px; padding: 10px 14px; font: inherit; font-size: 0.9rem;
     }
 
-    /* 88 LARGE COLORFUL MINI LOGOS */
+    /* 88 LARGE COLORFUL MINI LOGOS (GPU-OPTIMIZED FOR 90-120 FPS) */
     .mini-logo-orb {
       position: absolute;
       width: 66px; height: 66px; border-radius: 18px;
       background: linear-gradient(145deg, rgba(28, 25, 72, 0.96), rgba(14, 22, 52, 0.98));
       border: 2px solid var(--orb-border, #f472b6);
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52), 0 0 24px var(--orb-glow, rgba(244, 114, 182, 0.42)), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      will-change: transform, opacity; pointer-events: none;
+      box-shadow: 0 8px 20px var(--orb-glow, rgba(244, 114, 182, 0.42));
+      will-change: transform, opacity;
+      contain: layout style;
+      pointer-events: none;
     }
     .mini-logo-orb svg { width: 30px; height: 30px; }
 
@@ -565,33 +576,51 @@
         });
       });
 
-      function tick() {
-        currentIdx += (targetIdx - currentIdx) * 0.08;
+      var lastTime = performance.now();
+      var lastClosest = -1;
+
+      function tick(now) {
+        var dt = Math.min(32, now - lastTime);
+        lastTime = now;
+        var lerpFactor = 1 - Math.exp(-0.0085 * dt);
+        currentIdx += (targetIdx - currentIdx) * lerpFactor;
         var closest = Math.round(currentIdx);
-        var time = Date.now() * 0.0007;
+        var time = now * 0.0007;
+        var isMobile = window.innerWidth < 768;
         var fullSpreadX = Math.max(360, window.innerWidth * 0.46);
 
         windows.forEach(function(win, i) {
           var diff = i - currentIdx;
+          if (Math.abs(diff) > 2.35) {
+            if (win.style.visibility !== 'hidden') win.style.visibility = 'hidden';
+            return;
+          }
+          if (win.style.visibility !== 'visible') win.style.visibility = 'visible';
+
           var va = diff * 0.98;
-          var x = Math.sin(va) * (window.innerWidth < 768 ? 220 : 600) + mx * 14;
+          var x = Math.sin(va) * (isMobile ? 220 : 600) + mx * 14;
           var y = diff * 410 + my * 10;
           var z = -Math.abs(diff) * 980;
           var ry = -Math.sin(va) * 30;
           var rz = diff * 6;
           var scale = Math.max(0.35, 1 - Math.abs(diff) * 0.24);
           var op = Math.max(0.02, 1 - Math.abs(diff) * 0.48);
-          var blur = Math.abs(diff) < 0.26 ? 0 : Math.min(8, Math.abs(diff) * 3);
 
           win.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(1) + 'deg) rotateZ(' + rz.toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
           win.style.opacity = op.toFixed(3);
-          win.style.filter = blur > 0.2 ? 'blur(' + blur.toFixed(1) + 'px)' : 'none';
           win.style.zIndex = Math.round(100 - Math.abs(diff) * 12);
-          win.classList.toggle('is-front', i === closest);
+          if (i === closest && !win.classList.contains('is-front')) win.classList.add('is-front');
+          else if (i !== closest && win.classList.contains('is-front')) win.classList.remove('is-front');
         });
 
         orbs.forEach(function(o) {
           var diff = o.slot - currentIdx;
+          if (Math.abs(diff) > 2.15) {
+            if (o.el.style.visibility !== 'hidden') o.el.style.visibility = 'hidden';
+            return;
+          }
+          if (o.el.style.visibility !== 'visible') o.el.style.visibility = 'visible';
+
           var sweepAngle = diff * 2.4 + o.lanePhase + time * 0.45;
           var ox = Math.sin(sweepAngle) * fullSpreadX * o.sideDir - mx * 18;
           var oy = diff * 410 + o.rowY + Math.cos(sweepAngle) * 32;
@@ -604,8 +633,11 @@
           o.el.style.zIndex = Math.round(88 - Math.abs(diff) * 12);
         });
 
-        sideBtns.forEach(function(b, i) { b.classList.toggle('active', i === closest); });
-        barLogos.forEach(function(b, i) { b.classList.toggle('active', i === closest); });
+        if (closest !== lastClosest) {
+          lastClosest = closest;
+          sideBtns.forEach(function(b, i) { b.classList.toggle('active', i === closest); });
+          barLogos.forEach(function(b, i) { b.classList.toggle('active', i === closest); });
+        }
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
