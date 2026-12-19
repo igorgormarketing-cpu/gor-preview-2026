@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOR MARKETING | מוקאפים לפוטר + 3 אפשרויות מוזיקת רקע</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&family=Inter:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/gor-pro-theme.css?v=20261219">
+  <style>
+    .mock-wrap { max-width: 1020px; margin: 24px auto 90px; padding: 0 20px; }
+    .mock-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 900; margin-bottom: 8px; }
+    .mock-sub { color: #bae6fd; margin-bottom: 30px; font-size: 1rem; }
+    .section-box {
+      background: rgba(8, 13, 30, 0.9);
+      border: 1.5px solid rgba(56, 189, 248, 0.4);
+      border-radius: 26px; padding: 28px; margin-bottom: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(18px);
+    }
+    .opt-badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 800;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.24), rgba(236,72,153,0.24));
+      color: #f0abfc; border: 1px solid rgba(232,121,249,0.45);
+    }
+
+    /* AUDIO PLAYER OPTIONS */
+    .audio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .audio-card {
+      background: linear-gradient(145deg, rgba(18, 25, 62, 0.92), rgba(34, 16, 68, 0.92));
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px; padding: 20px; text-align: right;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .audio-card.playing {
+      border-color: #34d399;
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+    }
+    .audio-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .audio-card p { font-size: 0.84rem; color: #94a3b8; margin-bottom: 14px; }
+    .play-btn {
+      background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899);
+      color: #fff; border: none; padding: 9px 18px; border-radius: 999px;
+      font: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    }
+    .audio-card.playing .play-btn { background: linear-gradient(135deg, #ef4444, #f43f5e); }
+
+    /* FOOTER MOCKUP 1: COMPACT GLASS */
+    .f-mock-1 {
+      background: rgba(5, 8, 20, 0.92); border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px; padding: 18px 26px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    }
+    .f-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.84rem; color: #cbd5e1; }
+
+    /* FOOTER MOCKUP 2: 4-COLUMN COSMIC */
+    .f-mock-2 {
+      background: linear-gradient(160deg, rgba(10, 15, 38, 0.96), rgba(24, 12, 48, 0.96));
+      border: 1.5px solid rgba(236, 72, 153, 0.45);
+      border-radius: 24px; padding: 32px;
+    }
+    .f2-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; margin-bottom: 22px; }
+    .f2-col h4 { font-size: 0.95rem; color: #7dd3fc !important; margin-bottom: 10px; }
+    .f2-col ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; color: #cbd5e1; }
+    .f2-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: #94a3b8; }
+
+    /* FOOTER MOCKUP 3: CTA PILL + MINIMAL BAR */
+    .f-mock-3 {
+      background: rgba(6, 10, 24, 0.94); border: 1.5px solid rgba(168, 85, 247, 0.45);
+      border-radius: 24px; padding: 26px; text-align: center;
+    }
+    .f3-cta-box {
+      background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(236,72,153,0.18));
+      border: 1px solid rgba(244,114,182,0.45);
+      border-radius: 18px; padding: 20px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; text-align: right;
+    }
+
+    @media (max-width: 820px) {
+      .audio-grid, .f2-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mock-wrap">
+    <h1 class="mock-title">מוקאפים לפוטר האתר + אפשרויות מוזיקת רקע</h1>
+    <p class="mock-sub">לחץ על כפתורי ההפעלה כדי לשמוע את 3 סגנונות המוזיקה (נוצרים בזמן אמת בדפדפן, 0 KB משקל, 100/100 PageSpeed), ובחר את סגנון הפוטר המועדף.</p>
+
+    <!-- AMBIENT MUSIC OPTIONS -->
+    <section class="section-box">
+      <span class="opt-badge">מוזיקת רקע נעימה — 3 אפשרויות להאזנה חיה</span>
+      <div class="audio-grid">
+        <div class="audio-card" id="aud1">
+          <h3>1. Cosmic Ambient Pad</h3>
+          <p>צליל חללי-רגוע ורחב (C-Major 9) שמתחבר בול לאווירת הספירלה התלת-ממדית.</p>
+          <button class="play-btn" onclick="toggleAudio(1)">▶ נגן דוגמה 1</button>
+        </div>
+        <div class="audio-card" id="aud2">
+          <h3>2. Warm Studio Rhodes</h3>
+          <p>אקורדים חמים ועדינים של סטודיו יוקרתי — נעים לאוזן ולא מפריע לקריאה.</p>
+          <button class="play-btn" onclick="toggleAudio(2)">▶ נגן דוגמה 2</button>
+        </div>
+        <div class="audio-card" id="aud3">
+          <h3>3. Deep Focus Pulse</h3>
+          <p>פאד הייטקי עם דופק רך ועדין של קצב טכנולוגי מודרני.</p>
+          <button class="play-btn" onclick="toggleAudio(3)">▶ נגן דוגמה 3</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER OPTION 1 -->
+    <section class="section-box">
+      <span class="opt-badge">אפשרות פוטר 1: Compact Glass Strip (קומפקטי וחד)</span>
+      <div class="f-mock-1">
+        <div style="font-weight:800;">GOR <span style="color:#fbbf24;">MARKETING</span> © 2026</div>
+        <div class="f-links">
+          <a href="websites.html">אתרים</a>
+          <a href="seo-guide.html">SEO</a>
+          <a href="apps.html">SaaS</a>
+          <a href="articles/index.html">מאמרים</a>
+          <a href="sitemap.html">מפת אתר</a>
+          <a href="accessibility.html" style="color:#34d399;">נגישות AA</a>
+          <a href="privacy.html">פרטיות</a>
+        </div>
+        <div style="font-size:0.84rem; color:#7dd3fc; font-weight:700;">052-515-5598</div>
+      </div>
+    </section>
+
+    <!-- FOOTER OPTION 2 -->
+    <section class="section-box">
+      <span class="opt-badge">אפשרות פוטר 2: Cosmic 4-Column Authority (מלא ומפורט)</span>
+      <div class="f-mock-2">
+        <div class="f2-grid">
+          <div class="f2-col">
+            <div style="font-size:1.15rem; font-weight:900; margin-bottom:8px;">GOR <span style="color:#fbbf24;">MARKETING</span></div>
+            <p style="font-size:0.84rem; color:#94a3b8;">סוכנות שיווק דיגיטלי 360°, מעבדת UE5 &amp; AI, ופיתוח מערכות SaaS מאז 2008.</p>
+          </div>
+          <div class="f2-col">
+            <h4>שירותי 360°</h4>
+            <ul><li>בניית אתרים</li><li>קידום אורגני SEO</li><li>Google &amp; Meta Ads</li><li>סוכני AI</li></ul>
+          </div>
+          <div class="f2-col">
+            <h4>מערכות ומוצרים</h4>
+            <ul><li>GOR CRM AI</li><li>TWIN PropTech</li><li>AM BUILDING</li><li>KOWALSKI AI</li></ul>
+          </div>
+          <div class="f2-col">
+            <h4>קשר ומידע</h4>
+            <ul><li>052-515-5598</li><li>gmarketingsupp@gmail.com</li><li>מחשבון ROI</li><li>כל 23 המדריכים</li></ul>
+          </div>
+        </div>
+        <div class="f2-bottom">
+          <span>© 2026 GOR MARKETING — כל הזכויות שמורות.</span>
+          <span>מפת אתר • הצהרת נגישות (AA) • מדיניות פרטיות</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER OPTION 3 -->
+    <section class="section-box">
+      <span class="opt-badge">אפשרות פוטר 3: Conversion CTA + Minimal Bar (ממוקד המרה)</span>
+      <div class="f-mock-3">
+        <div class="f3-cta-box">
+          <div>
+            <strong style="font-size:1.15rem; display:block;">מוכנים להזניק את העסק עם מערך 360° ו-AI?</strong>
+            <span style="font-size:0.86rem; color:#cbd5e1;">שיחת אפיון קצרה ישירות עם איגור — ללא התחייבות.</span>
+          </div>
+          <a href="https://wa.me/972525155598" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding:10px 22px; border-radius:999px; font-weight:800;">💬 שלח וואטסאפ עכשיו</a>
+        </div>
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.82rem; color:#94a3b8;">
+          <span>© 2026 GOR MARKETING • 052-515-5598</span>
+          <span>מפת אתר • נגישות AA • פרטיות</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/gor-pro-hud.js?v=20261219" defer></script>
+  <script>
+    var actx = null, activeMode = 0, nodes = [], pulseTimer = null;
+    function stopAudio() {
+      if (pulseTimer) { clearInterval(pulseTimer); pulseTimer = null; }
+      nodes.forEach(function(n){ try { n.stop(); } catch(e){} });
+      nodes = [];
+      document.querySelectorAll('.audio-card').forEach(function(c){
+        c.classList.remove('playing');
+        c.querySelector('.play-btn').textContent = '▶ נגן דוגמה ' + c.id.replace('aud','');
+      });
+    }
+    window.toggleAudio = function(mode) {
+      if (activeMode === mode) { stopAudio(); activeMode = 0; return; }
+      stopAudio();
+      activeMode = mode;
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+
+      var master = actx.createGain();
+      master.gain.value = 0.08;
+      var filter = actx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = mode === 1 ? 650 : (mode === 2 ? 900 : 520);
+      master.connect(filter);
+      filter.connect(actx.destination);
+
+      var freqs = mode === 1 ? [130.81, 196.00, 246.94, 293.66] :
+                  mode === 2 ? [174.61, 220.00, 261.63, 329.63] :
+                               [110.00, 164.81, 220.00, 246.94];
+      freqs.forEach(function(f, idx) {
+        var osc = actx.createOscillator();
+        osc.type = mode === 2 ? 'triangle' : 'sine';
+        osc.frequency.value = f;
+        var g = actx.createGain();
+        g.gain.value = 0.22 / (idx + 1);
+        osc.connect(g);
+        g.connect(master);
+        osc.start();
+        nodes.push(osc);
+      });
+
+      if (mode === 3) {
+        pulseTimer = setInterval(function() {
+          if (!actx) return;
+          var o = actx.createOscillator();
+          var g = actx.createGain();
+          o.type = 'sine'; o.frequency.value = 220;
+          g.gain.setValueAtTime(0.06, actx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.6);
+          o.connect(g); g.connect(filter);
+          o.start(); o.stop(actx.currentTime + 0.65);
+        }, 1200);
+      }
+
+      var card = document.getElementById('aud' + mode);
+      card.classList.add('playing');
+      card.querySelector('.play-btn').textContent = '⏹ עצור דוגמה ' + mode;
+    };
+  </script>
+</body>
+</html>
