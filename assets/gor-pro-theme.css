@@ -11,8 +11,9 @@
   --gor-emerald: #10b981;
 }
 
-/* Remove old top navbar everywhere */
-header.navbar, .navbar, .mobile-actions-group, .skip-to-content {
+/* Remove old top navbar & legacy unstyled CRM modal everywhere */
+header.navbar, .navbar, .mobile-actions-group, .skip-to-content,
+#crm-login-modal, #gor-crm-modal, .crm-login-modal {
   display: none !important;
 }
 
