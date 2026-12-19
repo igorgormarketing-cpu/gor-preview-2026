@@ -216,8 +216,15 @@
       padding: 12px 26px; border-radius: 999px; border: none; cursor: pointer;
       box-shadow: 0 12px 32px rgba(236, 72, 153, 0.4);
     }
-    .win-logos { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; }
-    .win-logos img { height: 28px; width: auto; filter: brightness(0) invert(1) opacity(0.88); }
+    .win-logos { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 16px; }
+    .win-logos img { height: 26px; width: auto; filter: brightness(0) invert(1) opacity(0.88); }
+    .win-media {
+      width: 100%; border-radius: 18px; overflow: hidden; margin-bottom: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      max-height: 205px;
+    }
+    .win-media img { width: 100%; height: 205px; object-fit: cover; display: block; }
 
     /* MINI FORM IN WINDOW 9 */
     .win-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
@@ -317,6 +324,7 @@
 
         <article class="spiral-window is-front" data-idx="0">
           <div class="sw-head"><span class="sw-badge">01 / דף הבית 360°</span><span class="sw-sub">⭐ 5.0 בגוגל • מאז 2008</span></div>
+          <div class="win-media"><img src="assets/pro/win1_hero.jpg" alt="GOR MARKETING 360"></div>
           <h1>שיווק דיגיטלי 360° שמביא תוצאות — בלי להעסיק עובד נוסף.</h1>
           <p>קמפיינים, קידום אורגני בגוגל, אתרים ברמת קצה וסוכני AI תחת קורת גג אחת. גלול למטה כדי לעבור בין כל 9 חלקי האתר בספירלה.</p>
           <div class="sw-pills"><span class="sw-pill">17+ שנות ניסיון</span><span class="sw-pill">ROI מדיד</span><span class="sw-pill">מענה AI 24/7</span></div>
@@ -325,6 +333,7 @@
 
         <article class="spiral-window" data-idx="1">
           <div class="sw-head"><span class="sw-badge">02 / בניית אתרים ודפי נחיתה</span><span class="sw-sub">Web Engineering • 99/100</span></div>
+          <div class="win-media"><img src="assets/pro/win2_websites.jpg" alt="בניית אתרים - איגור גורלקין"></div>
           <h2>אתרים מהירים וממירי לקוחות ברמת קצה</h2>
           <p>אתרי תדמית, חנויות E-Commerce ודפי נחיתה מואצים לחומרה, מותאמים ל-Core Web Vitals ולדירוגי גוגל הגבוהים ביותר.</p>
           <div class="sw-pills"><span class="sw-pill">PageSpeed 95–100</span><span class="sw-pill">עיצוב 3D ו-UI</span><span class="sw-pill">נגישות AA</span></div>
@@ -333,6 +342,7 @@
 
         <article class="spiral-window" data-idx="2">
           <div class="sw-head"><span class="sw-badge">03 / קידום אורגני SEO &amp; GEO</span><span class="sw-sub">Google + AI Search</span></div>
+          <div class="win-media"><img src="assets/pro/win3_seo.jpg" alt="קידום אורגני SEO ו-GEO"></div>
           <h2>נוכחות מובילה בגוגל ובמנועי ה-AI</h2>
           <p>מחקר מילות מפתח עמוק, אופטימיזציה טכנית, וכתיבת 23+ מדריכי סמכות שמזרימים תנועה אורגנית איכותית לאורך זמן.</p>
           <div class="sw-pills"><span class="sw-pill">SEO טכני</span><span class="sw-pill">GEO למנועי AI</span><span class="sw-pill">תנועה חמה</span></div>
@@ -341,6 +351,7 @@
 
         <article class="spiral-window" data-idx="3">
           <div class="sw-head"><span class="sw-badge">04 / פרסום ממומן PPC &amp; Social</span><span class="sw-sub">Google • Meta • TikTok • YouTube</span></div>
+          <div class="win-media"><img src="assets/pro/win4_ppc.jpg" alt="פרסום ממומן ומדיה"></div>
           <h2>קמפיינים ממוקדי המרה שמביאים לידים היום</h2>
           <p>ניהול תקציבים חכם ב-Google Ads (חיפוש, שופינג, PMax) וקריאייטיב שמפסיק גלילה בפייסבוק, אינסטגרם, טיקטוק ויוטיוב.</p>
           <div class="sw-pills"><span class="sw-pill">Google Ads</span><span class="sw-pill">Meta &amp; Instagram</span><span class="sw-pill">TikTok &amp; YouTube</span></div>
@@ -349,6 +360,7 @@
 
         <article class="spiral-window" data-idx="4">
           <div class="sw-head"><span class="sw-badge">05 / סוכני AI ואוטומציות</span><span class="sw-sub">WhatsApp AI • 24/7</span></div>
+          <div class="win-media"><img src="assets/pro/win5_ai_robots.jpg" alt="סוכני AI ואוטומציות - איגור גורלקין"></div>
           <h2>סוכני AI שעונים לכל ליד תוך שניות</h2>
           <p>בוטים חכמים בוואטסאפ, סוכנים קוליים ואוטומציות Webhooks שמסננים פניות, מתאמים שיחות ומעדכנים את ה-CRM אוטומטית.</p>
           <div class="sw-pills"><span class="sw-pill">בוטים בוואטסאפ</span><span class="sw-pill">מענה תוך 4 ש׳</span><span class="sw-pill">ללא מגע יד אדם</span></div>
@@ -357,6 +369,7 @@
 
         <article class="spiral-window" data-idx="5">
           <div class="sw-head"><span class="sw-badge">06 / מערכות SaaS שפיתחנו</span><span class="sw-sub">GOR CRM • TWIN • AM BUILDING</span></div>
+          <div class="win-media"><img src="assets/pro/win6_saas_igor.jpg" alt="מערכות SaaS - איגור גורלקין"></div>
           <h2>תוכנה ו-CRM שמחברים שיווק ומכירות</h2>
           <p>פיתוח והטמעה של מערכת GOR CRM AI לניהול לידים, פלטפורמת TWIN PropTech לנדל"ן ו-AM BUILDING לחברות בנייה.</p>
           <div class="sw-pills"><span class="sw-pill">GOR CRM AI</span><span class="sw-pill">TWIN PropTech</span><span class="sw-pill">AM BUILDING</span></div>
@@ -365,6 +378,7 @@
 
         <article class="spiral-window" data-idx="6">
           <div class="sw-head"><span class="sw-badge">07 / מחשבון ROI ולקוחות</span><span class="sw-sub">תוצאות מדידות בשטח</span></div>
+          <div class="win-media"><img src="assets/pro/win7_roi.jpg" alt="מחשבון ROI ותוצאות"></div>
           <h2>כל שקל מושקע נמדד בזמן אמת</h2>
           <p>חשבו מראש את עלות הליד והחזר ההשקעה במחשבון ה-ROI שלנו, והצטרפו למותגים שכבר צומחים איתנו.</p>
           <div class="win-logos">
@@ -375,16 +389,19 @@
 
         <article class="spiral-window" data-idx="7">
           <div class="sw-head"><span class="sw-badge">08 / חוות דעת 5.0★ בגוגל</span><span class="sw-sub">★★★★★ Verified Reviews</span></div>
+          <div class="win-media"><img src="assets/pro/win8_reviews.jpg" alt="חוות דעת 5 כוכבים בגוגל"></div>
           <h2>"סוף סוף ספק שמדבר תכל'ס ומראה מספרים"</h2>
-          <p>"קיבלנו אתר מהיר, קידום אורגני שהעלה אותנו לתוצאות הראשונות וחיבור לוואטסאפ ול-CRM שהכפיל את קצב החזרה ללקוחות."</p>
-          <div class="sw-pills"><span class="sw-pill">5.0 כוכבים בגוגל</span><span class="sw-pill">שיתופי פעולה ארוכים</span><span class="sw-pill">מקרי בוחן אמיתיים</span></div>
-          <a href="case-studies.html" class="btn-glow">למקרי הבוחן המלאים ←</a>
+          <p>"איגור ליווה אותנו מהיום הראשון — אתר מהיר, קידום אורגני לתוצאות הראשונות וחיבור לוואטסאפ ול-CRM שהכפיל את קצב החזרה ללקוחות."</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="case-studies.html" class="btn-glow">למקרי הבוחן המלאים ←</a>
+            <a href="https://share.google/imzjTPHLnp3GLtfu0" target="_blank" rel="noopener noreferrer" class="btn-glow" style="background:rgba(255,255,255,0.1); border:1px solid rgba(251,191,36,0.6);">ביקורות ב-Google ⭐</a>
+          </div>
         </article>
 
         <article class="spiral-window" data-idx="8" id="contact">
           <div class="sw-head"><span class="sw-badge">09 / אודות איגור ויצירת קשר</span><span class="sw-sub">זמינות ישירה • 052-515-5598</span></div>
           <div style="display:flex; align-items:center; gap:16px; margin-bottom:14px;">
-            <img src="assets/igor_goralkin_portrait.webp?v=20260918_02" width="84" height="84" alt="איגור גורלקין" style="border-radius:50%; border:3px solid #38bdf8; box-shadow:0 10px 26px rgba(56,189,248,0.35); object-fit:cover;">
+            <img src="assets/pro/win6_saas_igor.jpg" width="88" height="88" alt="איגור גורלקין" style="border-radius:50%; border:3px solid #38bdf8; box-shadow:0 10px 26px rgba(56,189,248,0.35); object-fit:cover;">
             <div>
               <h2 style="margin-bottom:2px;">איגור גורלקין</h2>
               <span style="font-size:0.86rem; color:#7dd3fc; font-weight:700;">מייסד ומנכ"ל • מאז 2008 • gmarketingsupp@gmail.com</span>
