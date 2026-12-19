@@ -89,21 +89,21 @@
 
     <!-- AMBIENT MUSIC OPTIONS -->
     <section class="section-box">
-      <span class="opt-badge">מוזיקת רקע שמחה וקצבית — 3 אפשרויות להאזנה חיה</span>
+      <span class="opt-badge">מוזיקת רקע בסגנון בוסה נובה (Bossa Nova) — 3 אפשרויות חיות</span>
       <div class="audio-grid">
         <div class="audio-card" id="aud1">
-          <h3>1. Upbeat Tropical Synth (116 BPM)</h3>
-          <p>מלודיה שמחה במאז'ור, קיק רך ואקורדים חמים שנותנים אנרגיה טובה.</p>
+          <h3>1. Classic Rio Bossa (118 BPM)</h3>
+          <p>אקורדים חמים של גיטרת ניילון במקצב בוסה נובה קלאסי, באס אקוסטי ושייקר עדין.</p>
           <button class="play-btn" onclick="toggleAudio(1)">▶ נגן דוגמה 1</button>
         </div>
         <div class="audio-card" id="aud2">
-          <h3>2. Happy Nu-Disco Groove (120 BPM)</h3>
-          <p>באסליין קצבי, פלאק שמח וקצב זורם שגורם לאתר להרגיש חי ומודרני.</p>
+          <h3>2. Lounge Sunset Bossa (108 BPM)</h3>
+          <p>אווירת לאונג' ג'אז רגועה ויוקרתית עם אקורדים רכים של Rhodes ובאס עמוק.</p>
           <button class="play-btn" onclick="toggleAudio(2)">▶ נגן דוגמה 2</button>
         </div>
         <div class="audio-card" id="aud3">
-          <h3>3. Bright Tech-Pop Pluck (112 BPM)</h3>
-          <p>ארפג'יו עליז ומבריק עם תוף עדין — קצבי, נעים ולא מעייף.</p>
+          <h3>3. Café Ipanema Groove (124 BPM)</h3>
+          <p>בוסה נובה שמחה וקצבית של בית קפה יוקרתי — זורמת, חמה ואלגנטית.</p>
           <button class="play-btn" onclick="toggleAudio(3)">▶ נגן דוגמה 3</button>
         </div>
       </div>
@@ -177,7 +177,7 @@
 
   <script src="assets/gor-pro-hud.js?v=20261219" defer></script>
   <script>
-    var actx = null, activeMode = 0, pulseTimer = null;
+    var actx = null, activeMode = 0, pulseTimer = null, noiseBuf = null;
     function stopAudio() {
       if (pulseTimer) { clearInterval(pulseTimer); pulseTimer = null; }
       document.querySelectorAll('.audio-card').forEach(function(c){
@@ -185,35 +185,65 @@
         c.querySelector('.play-btn').textContent = '▶ נגן דוגמה ' + c.id.replace('aud','');
       });
     }
-    function playNote(freq, dur, type, vol, filterFreq) {
+    function ensureNoise() {
+      if (noiseBuf || !actx) return;
+      var len = actx.sampleRate * 0.08;
+      noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
+      var data = noiseBuf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    }
+    function playShaker(accent) {
+      if (!actx) return;
+      ensureNoise();
+      var now = actx.currentTime;
+      var src = actx.createBufferSource();
+      src.buffer = noiseBuf;
+      var hp = actx.createBiquadFilter();
+      hp.type = 'bandpass'; hp.frequency.value = 6500; hp.Q.value = 1.6;
+      var g = actx.createGain();
+      g.gain.setValueAtTime(accent ? 0.025 : 0.011, now);
+      g.gain.exponentialRampToValueAtTime(0.0005, now + 0.055);
+      src.connect(hp); hp.connect(g); g.connect(actx.destination);
+      src.start(now);
+    }
+    function playGuitarChord(notes, dur, vol, warmCutoff) {
+      if (!actx) return;
+      var now = actx.currentTime;
+      notes.forEach(function(freq, i) {
+        var t = now + i * 0.016; // gentle nylon strum
+        var osc = actx.createOscillator();
+        var osc2 = actx.createOscillator();
+        var lp = actx.createBiquadFilter();
+        var g = actx.createGain();
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, t);
+        osc2.type = 'sine'; osc2.frequency.setValueAtTime(freq * 2, t);
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(warmCutoff || 1350, t);
+        lp.frequency.exponentialRampToValueAtTime(420, t + dur);
+        g.gain.setValueAtTime(0.0005, t);
+        g.gain.linearRampToValueAtTime(vol / notes.length, t + 0.018);
+        g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+        osc.connect(lp); osc2.connect(lp); lp.connect(g); g.connect(actx.destination);
+        osc.start(t); osc2.start(t);
+        osc.stop(t + dur + 0.05); osc2.stop(t + dur + 0.05);
+      });
+    }
+    function playUprightBass(freq, dur, vol) {
       if (!actx) return;
       var now = actx.currentTime;
       var osc = actx.createOscillator();
+      var lp = actx.createBiquadFilter();
       var g = actx.createGain();
-      var f = actx.createBiquadFilter();
-      osc.type = type;
+      osc.type = 'triangle';
       osc.frequency.setValueAtTime(freq, now);
-      f.type = 'lowpass';
-      f.frequency.setValueAtTime(filterFreq || 1800, now);
+      lp.type = 'lowpass'; lp.frequency.value = 320;
       g.gain.setValueAtTime(0.001, now);
-      g.gain.linearRampToValueAtTime(vol, now + 0.015);
+      g.gain.linearRampToValueAtTime(vol, now + 0.02);
       g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      osc.connect(f); f.connect(g); g.connect(actx.destination);
-      osc.start(now); osc.stop(now + dur + 0.03);
+      osc.connect(lp); lp.connect(g); g.connect(actx.destination);
+      osc.start(now); osc.stop(now + dur + 0.04);
     }
-    function playKick(vol) {
-      if (!actx) return;
-      var now = actx.currentTime;
-      var osc = actx.createOscillator();
-      var g = actx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(125, now);
-      osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
-      g.gain.setValueAtTime(vol, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-      osc.connect(g); g.connect(actx.destination);
-      osc.start(now); osc.stop(now + 0.18);
-    }
+
     window.toggleAudio = function(mode) {
       if (activeMode === mode) { stopAudio(); activeMode = 0; return; }
       stopAudio();
@@ -221,28 +251,53 @@
       if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === 'suspended') actx.resume();
 
-      var step = 0;
-      var bpmMs = mode === 1 ? 258 : (mode === 2 ? 250 : 268); // 8th-note groove (~112-120 BPM)
-      var melodies = {
-        1: [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46], // Bright C-Major Tropical
-        2: [329.63, 440.00, 523.25, 659.25, 392.00, 493.88, 587.33, 783.99], // Happy Nu-Disco
-        3: [587.33, 739.99, 880.00, 1174.66, 659.25, 880.00, 987.77, 1174.66] // Bright D-Major Tech-Pop
-      };
-      var basses = {
-        1: [130.81, 0, 130.81, 146.83, 174.61, 0, 196.00, 0],
-        2: [110.00, 220.00, 110.00, 220.00, 130.81, 261.63, 146.83, 293.66],
-        3: [146.83, 0, 146.83, 164.81, 196.00, 0, 220.00, 0]
+      // Classic Bossa Nova Clave (16-step pattern)
+      var clave = [1,0,0,1, 0,0,1,0, 0,0,1,0, 1,0,0,0];
+      var progs = {
+        // 1: Classic Rio (Fmaj7 -> G7 -> Em7 -> Am7)
+        1: [
+          { bass: 87.31, fifth: 130.81, chord: [174.61, 220.00, 261.63, 329.63] },
+          { bass: 98.00, fifth: 146.83, chord: [196.00, 246.94, 293.66, 349.23] },
+          { bass: 82.41, fifth: 123.47, chord: [164.81, 196.00, 246.94, 293.66] },
+          { bass: 110.00, fifth: 164.81, chord: [220.00, 261.63, 329.63, 392.00] }
+        ],
+        // 2: Lounge Sunset (Cmaj7 -> A7 -> Dm7 -> G13)
+        2: [
+          { bass: 130.81, fifth: 98.00, chord: [261.63, 329.63, 392.00, 493.88] },
+          { bass: 110.00, fifth: 164.81, chord: [220.00, 277.18, 329.63, 392.00] },
+          { bass: 146.83, fifth: 110.00, chord: [293.66, 349.23, 440.00, 523.25] },
+          { bass: 98.00, fifth: 146.83, chord: [246.94, 293.66, 349.23, 440.00] }
+        ],
+        // 3: Cafe Ipanema (Dmaj7 -> B7 -> Em7 -> A7)
+        3: [
+          { bass: 146.83, fifth: 110.00, chord: [293.66, 369.99, 440.00, 554.37] },
+          { bass: 123.47, fifth: 92.50, chord: [246.94, 311.13, 369.99, 440.00] },
+          { bass: 82.41, fifth: 123.47, chord: [164.81, 196.00, 246.94, 293.66] },
+          { bass: 110.00, fifth: 164.81, chord: [220.00, 277.18, 329.63, 392.00] }
+        ]
       };
 
+      var stepMs = mode === 1 ? 127 : (mode === 2 ? 138 : 120); // 16th-note Bossa Nova feel
+      var tickCount = 0;
+
       pulseTimer = setInterval(function() {
-        var idx = step % 8;
-        if (idx % 2 === 0) playKick(mode === 2 ? 0.14 : 0.11);
-        var m = melodies[mode][idx];
-        if (m) playNote(m, 0.22, mode === 2 ? 'triangle' : 'sine', 0.055, mode === 3 ? 2400 : 1700);
-        var b = basses[mode][idx];
-        if (b) playNote(b, 0.24, 'triangle', 0.06, 700);
-        step++;
-      }, bpmMs);
+        var bar = Math.floor(tickCount / 16) % 4;
+        var s = tickCount % 16;
+        var cur = progs[mode][bar];
+
+        // Soft brushed shaker on 8th notes
+        if (s % 2 === 0) playShaker(s % 4 === 2);
+
+        // Upright Bossa bass (dotted-quarter + eighth feel: steps 0, 6, 8, 14)
+        if (s === 0 || s === 8) playUprightBass(cur.bass, 0.42, 0.14);
+        else if (s === 6 || s === 14) playUprightBass(cur.fifth, 0.2, 0.09);
+
+        // Syncopated Bossa Nova nylon guitar / Rhodes chord
+        if (clave[s]) {
+          playGuitarChord(cur.chord, s === 0 ? 0.34 : 0.24, 0.13, mode === 2 ? 1050 : 1450);
+        }
+        tickCount++;
+      }, stepMs);
 
       var card = document.getElementById('aud' + mode);
       card.classList.add('playing');
