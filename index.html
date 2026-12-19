@@ -35,6 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/pro/win1_hero.jpg" fetchpriority="high">
   <link rel="preload" href="assets/accessibility.css?v=20260918_02" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/accessibility.css?v=20260918_02"></noscript>
 
@@ -356,6 +357,9 @@
       #gor-accessibility-widget .accessibility-trigger { bottom: 14px !important; right: 14px !important; width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; }
       .whatsapp-float-fixed, .whatsapp-float, #gor-bot-trigger { display: none !important; }
     }
+    /* WCAG 2.2 AA Focus & Target Size Compliance */
+    :focus-visible { outline: 3px solid #38bdf8 !important; outline-offset: 2px !important; }
+    .side-btn, .side-link { min-height: 28px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
     }
@@ -374,7 +378,7 @@
 
         <article class="spiral-window is-front" data-idx="0">
           <div class="sw-head"><span class="sw-badge">01 / דף הבית 360°</span><span class="sw-sub">⭐ 5.0 בגוגל • מאז 2008</span></div>
-          <div class="win-media"><img src="assets/pro/win1_hero.jpg" alt="GOR MARKETING 360"></div>
+          <div class="win-media"><img src="assets/pro/win1_hero.jpg" width="1344" height="768" fetchpriority="high" decoding="async" alt="GOR MARKETING 360° — משרד שיווק דיגיטלי מוביל בהובלת איגור גורלקין"></div>
           <h1>שיווק דיגיטלי 360° שמביא תוצאות — בלי להעסיק עובד נוסף.</h1>
           <p>קמפיינים, קידום אורגני בגוגל, אתרים ברמת קצה וסוכני AI תחת קורת גג אחת. גלול למטה כדי לעבור בין כל 9 חלקי האתר בספירלה.</p>
           <div class="sw-pills"><span class="sw-pill">17+ שנות ניסיון</span><span class="sw-pill">ROI מדיד</span><span class="sw-pill">מענה AI 24/7</span></div>
@@ -383,7 +387,7 @@
 
         <article class="spiral-window" data-idx="1">
           <div class="sw-head"><span class="sw-badge">02 / בניית אתרים ודפי נחיתה</span><span class="sw-sub">Web Engineering • 99/100</span></div>
-          <div class="win-media"><img src="assets/pro/win2_websites.jpg" alt="בניית אתרים - איגור גורלקין"></div>
+          <div class="win-media"><img src="assets/pro/win2_websites.jpg" width="1344" height="768" loading="lazy" decoding="async" alt="בניית אתרים ודפי נחיתה מהירים - איגור גורלקין"></div>
           <h2>אתרים מהירים וממירי לקוחות ברמת קצה</h2>
           <p>אתרי תדמית, חנויות E-Commerce ודפי נחיתה מואצים לחומרה, מותאמים ל-Core Web Vitals ולדירוגי גוגל הגבוהים ביותר.</p>
           <div class="sw-pills"><span class="sw-pill">PageSpeed 95–100</span><span class="sw-pill">עיצוב 3D ו-UI</span><span class="sw-pill">נגישות AA</span></div>
@@ -392,7 +396,7 @@
 
         <article class="spiral-window" data-idx="2">
           <div class="sw-head"><span class="sw-badge">03 / קידום אורגני SEO &amp; GEO</span><span class="sw-sub">Google + AI Search</span></div>
-          <div class="win-media"><img src="assets/pro/win3_seo.jpg" alt="קידום אורגני SEO ו-GEO"></div>
+          <div class="win-media"><img src="assets/pro/win3_seo.jpg" width="1344" height="768" loading="lazy" decoding="async" alt="קידום אורגני בגוגל SEO ואופטימיזציה למנועי AI GEO"></div>
           <h2>נוכחות מובילה בגוגל ובמנועי ה-AI</h2>
           <p>מחקר מילות מפתח עמוק, אופטימיזציה טכנית, וכתיבת 23+ מדריכי סמכות שמזרימים תנועה אורגנית איכותית לאורך זמן.</p>
           <div class="sw-pills"><span class="sw-pill">SEO טכני</span><span class="sw-pill">GEO למנועי AI</span><span class="sw-pill">תנועה חמה</span></div>
@@ -401,7 +405,7 @@
 
         <article class="spiral-window" data-idx="3">
           <div class="sw-head"><span class="sw-badge">04 / פרסום ממומן PPC &amp; Social</span><span class="sw-sub">Google • Meta • TikTok • YouTube</span></div>
-          <div class="win-media"><img src="assets/pro/win4_ppc.jpg" alt="פרסום ממומן ומדיה"></div>
+          <div class="win-media"><img src="assets/pro/win4_ppc.jpg" width="1344" height="768" loading="lazy" decoding="async" alt="ניהול קמפיינים ממומנים בגוגל אדס, מטא, טיקטוק ויוטיוב"></div>
           <h2>קמפיינים ממוקדי המרה שמביאים לידים היום</h2>
           <p>ניהול תקציבים חכם ב-Google Ads (חיפוש, שופינג, PMax) וקריאייטיב שמפסיק גלילה בפייסבוק, אינסטגרם, טיקטוק ויוטיוב.</p>
           <div class="sw-pills"><span class="sw-pill">Google Ads</span><span class="sw-pill">Meta &amp; Instagram</span><span class="sw-pill">TikTok &amp; YouTube</span></div>
@@ -410,7 +414,7 @@
 
         <article class="spiral-window" data-idx="4">
           <div class="sw-head"><span class="sw-badge">05 / סוכני AI ואוטומציות</span><span class="sw-sub">WhatsApp AI • 24/7</span></div>
-          <div class="win-media"><img src="assets/pro/win5_ai_robots.jpg" alt="סוכני AI ואוטומציות - איגור גורלקין"></div>
+          <div class="win-media"><img src="assets/pro/win5_ai_robots.jpg" width="1344" height="768" loading="lazy" decoding="async" alt="סוכני AI בוואטסאפ ואוטומציות עסקיות בהובלת איגור גורלקין"></div>
           <h2>סוכני AI שעונים לכל ליד תוך שניות</h2>
           <p>בוטים חכמים בוואטסאפ, סוכנים קוליים ואוטומציות Webhooks שמסננים פניות, מתאמים שיחות ומעדכנים את ה-CRM אוטומטית.</p>
           <div class="sw-pills"><span class="sw-pill">בוטים בוואטסאפ</span><span class="sw-pill">מענה תוך 4 ש׳</span><span class="sw-pill">ללא מגע יד אדם</span></div>
@@ -419,7 +423,7 @@
 
         <article class="spiral-window" data-idx="5">
           <div class="sw-head"><span class="sw-badge">06 / מערכות SaaS ו-CRM</span><span class="sw-sub">GOR CRM • TWIN • AM BUILDING</span></div>
-          <div class="win-media"><img src="assets/pro/igor_keynote_stage.jpg" alt="מערכות SaaS ו-CRM - איגור גורלקין"></div>
+          <div class="win-media"><img src="assets/pro/igor_keynote_stage.jpg" width="1344" height="768" loading="lazy" decoding="async" alt="מערכות SaaS ו-GOR CRM AI — איגור גורלקין בהרצאה"></div>
           <h2>תוכנה ו-CRM שמחברים שיווק ומכירות</h2>
           <p>פיתוח והטמעה של מערכת GOR CRM AI לניהול לידים, פלטפורמת TWIN PropTech לנדל"ן ו-AM BUILDING לחברות בנייה.</p>
           <div class="sw-pills"><span class="sw-pill">GOR CRM AI</span><span class="sw-pill">TWIN PropTech</span><span class="sw-pill">AM BUILDING</span></div>
@@ -428,18 +432,18 @@
 
         <article class="spiral-window" data-idx="6">
           <div class="sw-head"><span class="sw-badge">07 / מחשבון ROI ולקוחות</span><span class="sw-sub">תוצאות מדידות בשטח</span></div>
-          <div class="win-media"><img src="assets/pro/win7_roi.jpg" alt="מחשבון ROI ותוצאות"></div>
+          <div class="win-media"><img src="assets/pro/win7_roi.jpg" width="1344" height="768" loading="lazy" decoding="async" alt="מחשבון ROI ותוצאות מדידות ללקוחות GOR MARKETING"></div>
           <h2>כל שקל מושקע נמדד בזמן אמת</h2>
           <p>חשבו מראש את עלות הליד והחזר ההשקעה במחשבון ה-ROI שלנו, והצטרפו למותגים שכבר צומחים איתנו.</p>
           <div class="win-logos">
-            <img src="client-logos/client1.webp" alt="לקוח 1"><img src="client-logos/client2.webp" alt="לקוח 2"><img src="client-logos/client3.webp" alt="לקוח 3"><img src="client-logos/client4.webp" alt="לקוח 4"><img src="client-logos/client5.webp" alt="לקוח 5">
+            <img src="client-logos/client1.webp" width="100" height="26" loading="lazy" decoding="async" alt="לוגו לקוח מוביל 1"><img src="client-logos/client2.webp" width="100" height="26" loading="lazy" decoding="async" alt="לוגו לקוח מוביל 2"><img src="client-logos/client3.webp" width="100" height="26" loading="lazy" decoding="async" alt="לוגו לקוח מוביל 3"><img src="client-logos/client4.webp" width="100" height="26" loading="lazy" decoding="async" alt="לוגו לקוח מוביל 4"><img src="client-logos/client5.webp" width="100" height="26" loading="lazy" decoding="async" alt="לוגו לקוח מוביל 5">
           </div>
           <a href="calculator-showcase.html" class="btn-glow">למחשבון ה-ROI המלא ←</a>
         </article>
 
         <article class="spiral-window" data-idx="7">
           <div class="sw-head"><span class="sw-badge">08 / חוות דעת 5.0★ בגוגל</span><span class="sw-sub">★★★★★ Verified Reviews</span></div>
-          <div class="win-media"><img src="assets/pro/win8_reviews.jpg" alt="חוות דעת 5 כוכבים בגוגל"></div>
+          <div class="win-media"><img src="assets/pro/win8_reviews.jpg" width="1344" height="768" loading="lazy" decoding="async" alt="חוות דעת מאומתות בדירוג 5 כוכבים בגוגל"></div>
           <h2>"סוף סוף ספק שמדבר תכל'ס ומראה מספרים"</h2>
           <p>"איגור ליווה אותנו מהיום הראשון — אתר מהיר, קידום אורגני לתוצאות הראשונות וחיבור לוואטסאפ ול-CRM שהכפיל את קצב החזרה ללקוחות."</p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -462,10 +466,10 @@
               <input type="text" id="form-website-hp" name="website_hp" tabindex="-1" autocomplete="off">
             </div>
             <div class="win-form-grid">
-              <input type="text" id="form-name" name="name" class="win-input" placeholder="שם מלא *" required>
-              <input type="tel" id="form-phone" name="phone" class="win-input" placeholder="טלפון (WhatsApp) *" required>
+              <input type="text" id="form-name" name="name" class="win-input" placeholder="שם מלא *" aria-label="שם מלא" required>
+              <input type="tel" id="form-phone" name="phone" class="win-input" placeholder="טלפון (WhatsApp) *" aria-label="מספר טלפון או וואטסאפ" required>
             </div>
-            <select id="form-service" name="service" class="win-input" style="margin-bottom:12px;" required>
+            <select id="form-service" name="service" class="win-input" style="margin-bottom:12px;" aria-label="בחירת סוג שירות" required>
               <option value="שיווק 360 כולל">שיווק 360° כולל</option>
               <option value="קידום אורגני בגוגל SEO">קידום אורגני בגוגל SEO</option>
               <option value="פרסום ממומן Google Ads">פרסום ממומן Google Ads</option>
