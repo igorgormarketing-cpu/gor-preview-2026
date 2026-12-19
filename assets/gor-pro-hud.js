@@ -1,0 +1,70 @@
+(function () {
+  if (document.getElementById('sideHud')) return;
+
+  var scriptEl = document.currentScript || document.querySelector('script[src*="gor-pro-hud.js"]');
+  var base = '';
+  if (scriptEl && scriptEl.getAttribute('data-base') !== null) {
+    base = scriptEl.getAttribute('data-base');
+  } else {
+    var p = window.location.pathname;
+    if (p.indexOf('/articles/') !== -1) {
+      base = p.match(/\/articles\/[^/]+\//) ? '../../' : '../';
+    }
+  }
+
+  var path = window.location.pathname.toLowerCase();
+  function isActive(target) {
+    return path.endsWith('/' + target.toLowerCase()) || path === target.toLowerCase();
+  }
+
+  var html = ''
+    + '<a href="' + base + 'index.html" class="side-brand" dir="ltr">'
+    + '  <img src="' + base + 'favicon-48x48.png?v=20260918_02" width="28" height="28" alt="GOR MARKETING">'
+    + '  <span>GOR <span class="logo-gold">MARKETING</span></span>'
+    + '</a>'
+    + '<div class="side-quick-actions">'
+    + '  <a href="tel:0525155598" class="quick-pill">📞 052-515-5598</a>'
+    + '  <a href="' + base + 'calculator-showcase.html" class="quick-pill pink">🧮 מחשבון ROI</a>'
+    + '  <a href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%97%D7%97" target="_blank" rel="noopener noreferrer" class="quick-wa">💬 וואטסאפ ישיר לאיגור</a>'
+    + '</div>'
+    + '<div class="side-group">'
+    + '  <div class="side-label">ניווט ראשי</div>'
+    + '  <a class="side-link' + (isActive('index.html') ? ' active' : '') + '" href="' + base + 'index.html"><span>דף הבית — ספירלה 360°</span><span>🏠</span></a>'
+    + '  <a class="side-link' + (isActive('about.html') ? ' active' : '') + '" href="' + base + 'about.html"><span>אודות איגור ו-GOR</span><span>↗</span></a>'
+    + '  <a class="side-link' + (isActive('case-studies.html') ? ' active' : '') + '" href="' + base + 'case-studies.html"><span>מקרי בוחן ותוצאות</span><span>↗</span></a>'
+    + '</div>'
+    + '<div class="side-group">'
+    + '  <div class="side-label">שירותי 360°</div>'
+    + '  <a class="side-link' + (isActive('websites.html') ? ' active' : '') + '" href="' + base + 'websites.html"><span>בניית אתרים ודפי נחיתה</span><span>↗</span></a>'
+    + '  <a class="side-link' + (isActive('seo-guide.html') ? ' active' : '') + '" href="' + base + 'seo-guide.html"><span>מדריך SEO המלא 2026</span><span>↗</span></a>'
+    + '  <a class="side-link' + (isActive('sem-guide.html') ? ' active' : '') + '" href="' + base + 'sem-guide.html"><span>פרסום ממומן Google Ads</span><span>↗</span></a>'
+    + '  <a class="side-link' + (isActive('meta-ads-guide.html') ? ' active' : '') + '" href="' + base + 'meta-ads-guide.html"><span>פרסום במטא וטיקטוק</span><span>↗</span></a>'
+    + '  <a class="side-link' + (isActive('ai.html') ? ' active' : '') + '" href="' + base + 'ai.html"><span>סוכני AI ואוטומציות</span><span>↗</span></a>'
+    + '  <a class="side-link' + (isActive('graphics.html') ? ' active' : '') + '" href="' + base + 'graphics.html"><span>מיתוג, גרפיקה וצילום</span><span>↗</span></a>'
+    + '</div>'
+    + '<div class="side-group">'
+    + '  <div class="side-label">SaaS, מאמרים ומידע</div>'
+    + '  <a class="side-link' + (isActive('apps.html') ? ' active' : '') + '" href="' + base + 'apps.html"><span>פורטפוליו מערכות SaaS</span><span>↗</span></a>'
+    + '  <a class="side-link" href="https://gorcrm.netlify.app/" target="_blank" rel="noopener noreferrer"><span>מערכת GOR CRM AI</span><span>↗</span></a>'
+    + '  <a class="side-link' + (isActive('digital-ecosystem.html') ? ' active' : '') + '" href="' + base + 'digital-ecosystem.html"><span>אקו-סיסטם דיגיטלי</span><span>↗</span></a>'
+    + '  <a class="side-link" href="' + base + 'articles/index.html"><span>כל 23 המדריכים והמאמרים</span><span>★</span></a>'
+    + '  <a class="side-link" href="' + base + 'sitemap.html"><span>מפת אתר • נגישות AA</span><span>↗</span></a>'
+    + '</div>';
+
+  var aside = document.createElement('aside');
+  aside.className = 'hud-side-nav';
+  aside.id = 'sideHud';
+  aside.setAttribute('aria-label', 'ניווט ראשי קבוע');
+  aside.innerHTML = html;
+
+  var fab = document.createElement('button');
+  fab.className = 'mobile-menu-fab';
+  fab.type = 'button';
+  fab.innerHTML = '☰ תפריט ניווט';
+  fab.onclick = function () {
+    aside.classList.toggle('mobile-open');
+  };
+
+  document.body.appendChild(aside);
+  document.body.appendChild(fab);
+})();

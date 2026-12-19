@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b1d48">
+  <meta name="google-site-verification" content="googlecc0cd1064c2ae336">
+  <title>GOR MARKETING | סוכנות שיווק דיגיטלי 360°, חברת פרסום ופיתוח SaaS</title>
+  <meta name="description" content="סוכנות שיווק דיגיטלי 360° וחברת פרסום מובילה בהובלת איגור גורלקין מאז 2008. קידום אתרים בגוגל (SEO & PPC), בניית אתרים ממירים, סוכני AI ופיתוח SaaS.">
+  <meta name="keywords" content="שיווק דיגיטלי, קידום אתרים, קידום אורגני בגוגל, פרסום ממומן גוגל, GOR MARKETING, איגור גורלקין, סוכני AI, CRM, TWIN, AM BUILDING">
+  <link rel="canonical" href="https://gormarketing.com/">
+
+  <!-- Favicons & Manifest -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=20260918_02">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="GOR MARKETING RSS Feed" href="rss.xml">
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gormarketing.com/">
+  <meta property="og:title" content="GOR MARKETING | שיווק דיגיטלי 360°, סוכני AI ופיתוח SaaS">
+  <meta property="og:description" content="סוכנות שיווק דיגיטלי 360° עם ניסיון מעשי מאז 2008, סוכני AI ומערכות SaaS בהובלת איגור גורלקין.">
+  <meta property="og:image" content="https://igorgormarketing-cpu.github.io/gor-marketing-official-site/assets/hero_full.png">
+  <meta property="og:locale" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GOR MARKETING | שיווק דיגיטלי 360°, סוכני AI ופיתוח SaaS">
+  <meta name="twitter:description" content="סוכנות שיווק דיגיטלי 360° וחברת פרסום מובילה בהובלת איגור גורלקין מאז 2008.">
+  <meta name="twitter:image" content="https://igorgormarketing-cpu.github.io/gor-marketing-official-site/assets/hero_full.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/accessibility.css?v=20260918_02" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/accessibility.css?v=20260918_02"></noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EntryPoint",
+    "name": "GOR MARKETING Lead Consultation Tool",
+    "description": "Autonomous AI agent interface for submitting consultation requests and quote inquiries",
+    "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"],
+    "potentialAction": {
+      "@type": "ContactAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://gormarketing.com/#contact",
+        "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]
+      },
+      "name": "submit_lead_inquiry"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --text-main: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --sky: #38bdf8;
+      --amber: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background: #0b1d48;
+      color: var(--text-main);
+      direction: rtl;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { image-rendering: -webkit-optimize-contrast; }
+    svg { shape-rendering: geometricPrecision; }
+    a { color: inherit; text-decoration: none; }
+
+    /* STATIC LEFT SIDEBAR PANEL */
+    .hud-side-nav {
+      position: fixed; top: 18px; left: 18px; z-index: 950;
+      width: 268px; max-height: calc(100vh - 36px); overflow-y: auto;
+      background: linear-gradient(165deg, rgba(16, 22, 62, 0.95), rgba(28, 14, 58, 0.95));
+      border: 1.5px solid rgba(236, 72, 153, 0.55);
+      border-radius: 24px; padding: 18px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55), 0 0 36px rgba(56, 189, 248, 0.22);
+    }
+    .side-brand {
+      display: flex; align-items: center; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: 'Inter', 'Heebo', sans-serif; font-weight: 800; font-size: 1rem; color: #fff;
+    }
+    .logo-gold { color: var(--amber); }
+    .side-quick-actions {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin-bottom: 14px; padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .quick-pill {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 8px 6px; border-radius: 12px;
+      font-size: 0.75rem; font-weight: 800; color: #fff;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .quick-pill:hover { transform: translateY(-1px); background: rgba(56, 189, 248, 0.3); }
+    .quick-pill.pink {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.32), rgba(236, 72, 153, 0.36));
+      border-color: rgba(244, 114, 182, 0.58);
+    }
+    .quick-wa {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #031d14; padding: 9px 10px; border-radius: 12px;
+      font-size: 0.8rem; font-weight: 800; text-align: center;
+    }
+    .side-group { margin-bottom: 11px; padding-bottom: 9px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .side-group:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .side-label {
+      display: inline-block; font-size: 0.7rem; font-weight: 800;
+      padding: 2px 9px; border-radius: 999px; margin-bottom: 6px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.24), rgba(236,72,153,0.24));
+      color: #f0abfc; border: 1px solid rgba(232,121,249,0.4);
+    }
+    .side-link, .side-btn {
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
+      background: none; border: none; color: #e2e8f0; font: inherit;
+      font-size: 0.78rem; font-weight: 600; text-align: right;
+      padding: 4px 8px; border-radius: 8px; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .side-link:hover, .side-btn:hover { color: #ffffff; background: rgba(56, 189, 248, 0.16); }
+    .side-btn.active {
+      color: #ffffff; font-weight: 800;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.34), rgba(236, 72, 153, 0.36));
+      border: 1px solid rgba(244, 114, 182, 0.5);
+    }
+
+    /* FULL-SCREEN SPIRAL (COSMIC ROYAL BLUE + CYAN + PURPLE + FUCHSIA) */
+    .spiral-universe {
+      position: relative;
+      height: 1050vh;
+      background:
+        radial-gradient(950px circle at 15% 20%, rgba(56, 189, 248, 0.46), transparent 56%),
+        radial-gradient(900px circle at 85% 25%, rgba(236, 72, 153, 0.38), transparent 56%),
+        radial-gradient(850px circle at 50% 80%, rgba(139, 92, 246, 0.42), transparent 58%),
+        linear-gradient(145deg, #0b1d48 0%, #172554 45%, #2e1065 100%);
+    }
+    .spiral-viewport {
+      position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .spiral-stage {
+      position: relative; width: 100%; height: 100%;
+      perspective: 1750px; transform-style: preserve-3d;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .spiral-window {
+      position: absolute;
+      width: min(92vw, 860px);
+      background: rgba(8, 13, 30, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 34px; padding: 44px 50px;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      will-change: transform, opacity, filter;
+      cursor: pointer; user-select: none;
+    }
+    .spiral-window.is-front {
+      border-color: rgba(56, 189, 248, 0.78);
+      box-shadow:
+        0 45px 120px rgba(0, 0, 0, 0.65),
+        0 0 85px rgba(236, 72, 153, 0.28),
+        0 0 45px rgba(56, 189, 248, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    .sw-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .sw-badge {
+      font-size: 0.82rem; font-weight: 800; color: #f0abfc;
+      background: rgba(168, 85, 247, 0.22);
+      border: 1px solid rgba(232, 121, 249, 0.45);
+      padding: 5px 14px; border-radius: 999px;
+    }
+    .sw-sub { font-size: 0.82rem; color: #bae6fd; font-weight: 600; }
+    .spiral-window h1, .spiral-window h2 {
+      font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+      font-weight: 900; line-height: 1.16; margin-bottom: 14px; color: #ffffff;
+    }
+    .spiral-window p { font-size: 1.08rem; color: #e2e8f0; line-height: 1.62; margin-bottom: 18px; }
+    .sw-pills { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
+    .sw-pill {
+      font-size: 0.82rem; font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc; padding: 6px 14px; border-radius: 999px;
+    }
+    .btn-glow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899);
+      color: #ffffff; font-weight: 800; font-size: 0.94rem;
+      padding: 12px 26px; border-radius: 999px; border: none; cursor: pointer;
+      box-shadow: 0 12px 32px rgba(236, 72, 153, 0.4);
+    }
+    .win-logos { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; }
+    .win-logos img { height: 28px; width: auto; filter: brightness(0) invert(1) opacity(0.88); }
+
+    /* MINI FORM IN WINDOW 9 */
+    .win-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .win-input {
+      width: 100%; background: rgba(5, 9, 22, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.35); color: #fff;
+      border-radius: 12px; padding: 10px 14px; font: inherit; font-size: 0.9rem;
+    }
+
+    /* 88 LARGE COLORFUL MINI LOGOS */
+    .mini-logo-orb {
+      position: absolute;
+      width: 66px; height: 66px; border-radius: 18px;
+      background: linear-gradient(145deg, rgba(28, 25, 72, 0.96), rgba(14, 22, 52, 0.98));
+      border: 2px solid var(--orb-border, #f472b6);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52), 0 0 24px var(--orb-glow, rgba(244, 114, 182, 0.42)), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      will-change: transform, opacity; pointer-events: none;
+    }
+    .mini-logo-orb svg { width: 30px; height: 30px; }
+
+    /* BOTTOM PLATFORM LOGOS BAR */
+    .hud-logo-bar {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 950;
+      background: rgba(8, 12, 28, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 7px 14px; border-radius: 999px;
+      backdrop-filter: blur(14px);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .bar-logo-btn {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; opacity: 0.52; transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .bar-logo-btn.active {
+      opacity: 1; transform: scale(1.25);
+      border-color: #f472b6;
+      background: rgba(236, 72, 153, 0.24);
+    }
+
+    .mobile-menu-fab {
+      display: none; position: fixed; bottom: 68px; left: 16px; z-index: 1050;
+      background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899);
+      color: #fff; border: none; padding: 10px 16px; border-radius: 999px;
+      font: inherit; font-size: 0.82rem; font-weight: 800;
+      box-shadow: 0 10px 26px rgba(236, 72, 153, 0.45); cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .hud-side-nav { display: none; }
+      .hud-side-nav.mobile-open { display: block; top: 14px; bottom: auto; left: 14px; width: min(88vw, 290px); max-height: 78vh; }
+      .mobile-menu-fab { display: inline-flex; align-items: center; gap: 6px; }
+      .spiral-window { width: 92vw; padding: 24px; }
+      .win-form-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body class="gor-spiral-home">
+
+  <main class="spiral-universe" id="spiralUniverse">
+    <div class="spiral-viewport">
+      <div class="spiral-stage" id="spiralStage">
+
+        <article class="spiral-window is-front" data-idx="0">
+          <div class="sw-head"><span class="sw-badge">01 / דף הבית 360°</span><span class="sw-sub">⭐ 5.0 בגוגל • מאז 2008</span></div>
+          <h1>שיווק דיגיטלי 360° שמביא תוצאות — בלי להעסיק עובד נוסף.</h1>
+          <p>קמפיינים, קידום אורגני בגוגל, אתרים ברמת קצה וסוכני AI תחת קורת גג אחת. גלול למטה כדי לעבור בין כל 9 חלקי האתר בספירלה.</p>
+          <div class="sw-pills"><span class="sw-pill">17+ שנות ניסיון</span><span class="sw-pill">ROI מדיד</span><span class="sw-pill">מענה AI 24/7</span></div>
+          <a href="javascript:void(0)" onclick="goToWin(1)" class="btn-glow">המשך בספירלה ↓</a>
+        </article>
+
+        <article class="spiral-window" data-idx="1">
+          <div class="sw-head"><span class="sw-badge">02 / בניית אתרים ודפי נחיתה</span><span class="sw-sub">Web Engineering • 99/100</span></div>
+          <h2>אתרים מהירים וממירי לקוחות ברמת קצה</h2>
+          <p>אתרי תדמית, חנויות E-Commerce ודפי נחיתה מואצים לחומרה, מותאמים ל-Core Web Vitals ולדירוגי גוגל הגבוהים ביותר.</p>
+          <div class="sw-pills"><span class="sw-pill">PageSpeed 95–100</span><span class="sw-pill">עיצוב 3D ו-UI</span><span class="sw-pill">נגישות AA</span></div>
+          <a href="websites.html" class="btn-glow">לעמוד בניית אתרים ←</a>
+        </article>
+
+        <article class="spiral-window" data-idx="2">
+          <div class="sw-head"><span class="sw-badge">03 / קידום אורגני SEO &amp; GEO</span><span class="sw-sub">Google + AI Search</span></div>
+          <h2>נוכחות מובילה בגוגל ובמנועי ה-AI</h2>
+          <p>מחקר מילות מפתח עמוק, אופטימיזציה טכנית, וכתיבת 23+ מדריכי סמכות שמזרימים תנועה אורגנית איכותית לאורך זמן.</p>
+          <div class="sw-pills"><span class="sw-pill">SEO טכני</span><span class="sw-pill">GEO למנועי AI</span><span class="sw-pill">תנועה חמה</span></div>
+          <a href="seo-guide.html" class="btn-glow">למדריך SEO המלא ←</a>
+        </article>
+
+        <article class="spiral-window" data-idx="3">
+          <div class="sw-head"><span class="sw-badge">04 / פרסום ממומן PPC &amp; Social</span><span class="sw-sub">Google • Meta • TikTok • YouTube</span></div>
+          <h2>קמפיינים ממוקדי המרה שמביאים לידים היום</h2>
+          <p>ניהול תקציבים חכם ב-Google Ads (חיפוש, שופינג, PMax) וקריאייטיב שמפסיק גלילה בפייסבוק, אינסטגרם, טיקטוק ויוטיוב.</p>
+          <div class="sw-pills"><span class="sw-pill">Google Ads</span><span class="sw-pill">Meta &amp; Instagram</span><span class="sw-pill">TikTok &amp; YouTube</span></div>
+          <a href="sem-guide.html" class="btn-glow">למדריך Google Ads ←</a>
+        </article>
+
+        <article class="spiral-window" data-idx="4">
+          <div class="sw-head"><span class="sw-badge">05 / סוכני AI ואוטומציות</span><span class="sw-sub">WhatsApp AI • 24/7</span></div>
+          <h2>סוכני AI שעונים לכל ליד תוך שניות</h2>
+          <p>בוטים חכמים בוואטסאפ, סוכנים קוליים ואוטומציות Webhooks שמסננים פניות, מתאמים שיחות ומעדכנים את ה-CRM אוטומטית.</p>
+          <div class="sw-pills"><span class="sw-pill">בוטים בוואטסאפ</span><span class="sw-pill">מענה תוך 4 ש׳</span><span class="sw-pill">ללא מגע יד אדם</span></div>
+          <a href="ai.html" class="btn-glow">לפתרונות סוכני AI ←</a>
+        </article>
+
+        <article class="spiral-window" data-idx="5">
+          <div class="sw-head"><span class="sw-badge">06 / מערכות SaaS שפיתחנו</span><span class="sw-sub">GOR CRM • TWIN • AM BUILDING</span></div>
+          <h2>תוכנה ו-CRM שמחברים שיווק ומכירות</h2>
+          <p>פיתוח והטמעה של מערכת GOR CRM AI לניהול לידים, פלטפורמת TWIN PropTech לנדל"ן ו-AM BUILDING לחברות בנייה.</p>
+          <div class="sw-pills"><span class="sw-pill">GOR CRM AI</span><span class="sw-pill">TWIN PropTech</span><span class="sw-pill">AM BUILDING</span></div>
+          <a href="https://gorcrm.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-glow">כניסה לדמו CRM ←</a>
+        </article>
+
+        <article class="spiral-window" data-idx="6">
+          <div class="sw-head"><span class="sw-badge">07 / מחשבון ROI ולקוחות</span><span class="sw-sub">תוצאות מדידות בשטח</span></div>
+          <h2>כל שקל מושקע נמדד בזמן אמת</h2>
+          <p>חשבו מראש את עלות הליד והחזר ההשקעה במחשבון ה-ROI שלנו, והצטרפו למותגים שכבר צומחים איתנו.</p>
+          <div class="win-logos">
+            <img src="client-logos/client1.webp" alt="לקוח 1"><img src="client-logos/client2.webp" alt="לקוח 2"><img src="client-logos/client3.webp" alt="לקוח 3"><img src="client-logos/client4.webp" alt="לקוח 4"><img src="client-logos/client5.webp" alt="לקוח 5">
+          </div>
+          <a href="calculator-showcase.html" class="btn-glow">למחשבון ה-ROI המלא ←</a>
+        </article>
+
+        <article class="spiral-window" data-idx="7">
+          <div class="sw-head"><span class="sw-badge">08 / חוות דעת 5.0★ בגוגל</span><span class="sw-sub">★★★★★ Verified Reviews</span></div>
+          <h2>"סוף סוף ספק שמדבר תכל'ס ומראה מספרים"</h2>
+          <p>"קיבלנו אתר מהיר, קידום אורגני שהעלה אותנו לתוצאות הראשונות וחיבור לוואטסאפ ול-CRM שהכפיל את קצב החזרה ללקוחות."</p>
+          <div class="sw-pills"><span class="sw-pill">5.0 כוכבים בגוגל</span><span class="sw-pill">שיתופי פעולה ארוכים</span><span class="sw-pill">מקרי בוחן אמיתיים</span></div>
+          <a href="case-studies.html" class="btn-glow">למקרי הבוחן המלאים ←</a>
+        </article>
+
+        <article class="spiral-window" data-idx="8" id="contact">
+          <div class="sw-head"><span class="sw-badge">09 / אודות איגור ויצירת קשר</span><span class="sw-sub">זמינות ישירה • 052-515-5598</span></div>
+          <div style="display:flex; align-items:center; gap:16px; margin-bottom:14px;">
+            <img src="assets/igor_goralkin_portrait.webp?v=20260918_02" width="84" height="84" alt="איגור גורלקין" style="border-radius:50%; border:3px solid #38bdf8; box-shadow:0 10px 26px rgba(56,189,248,0.35); object-fit:cover;">
+            <div>
+              <h2 style="margin-bottom:2px;">איגור גורלקין</h2>
+              <span style="font-size:0.86rem; color:#7dd3fc; font-weight:700;">מייסד ומנכ"ל • מאז 2008 • gmarketingsupp@gmail.com</span>
+            </div>
+          </div>
+          <form id="gor-lead-form" itemscope itemtype="https://schema.org/ContactAction" data-webmcp="tool" data-tool-name="submit_lead_inquiry" data-tool-description="Submit a consultation inquiry to GOR MARKETING agency" method="POST" action="javascript:void(0);">
+            <div style="position:absolute; left:-9999px; visibility:hidden;" aria-hidden="true">
+              <input type="text" id="form-website-hp" name="website_hp" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="win-form-grid">
+              <input type="text" id="form-name" name="name" class="win-input" placeholder="שם מלא *" required>
+              <input type="tel" id="form-phone" name="phone" class="win-input" placeholder="טלפון (WhatsApp) *" required>
+            </div>
+            <select id="form-service" name="service" class="win-input" style="margin-bottom:12px;" required>
+              <option value="שיווק 360 כולל">שיווק 360° כולל</option>
+              <option value="קידום אורגני בגוגל SEO">קידום אורגני בגוגל SEO</option>
+              <option value="פרסום ממומן Google Ads">פרסום ממומן Google Ads</option>
+              <option value="סוכני AI ואוטומציה">סוכני AI ואוטומציה עסקית</option>
+              <option value="מערכת GOR CRM">מערכת GOR CRM</option>
+              <option value="בניית אתר או דף נחיתה">בניית אתר או דף נחיתה</option>
+            </select>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="submit" class="btn-glow">שליחת פנייה ישירה</button>
+              <a href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%97%D7%97" target="_blank" rel="noopener noreferrer" class="btn-glow" style="background:linear-gradient(135deg,#10b981,#059669); color:#031d14;">וואטסאפ ישיר</a>
+            </div>
+          </form>
+        </article>
+
+        <div id="scatteredLogosLayer" style="position:absolute; inset:0; transform-style:preserve-3d; display:flex; align-items:center; justify-content:center; pointer-events:none;"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- STATIC LEFT PANEL: LOGO + PHONE + CALCULATOR + FULL NAVIGATION -->
+  <aside class="hud-side-nav" id="sideHud" aria-label="ניווט ראשי קבוע">
+    <a href="index.html" class="side-brand" dir="ltr">
+      <img src="favicon-48x48.png?v=20260918_02" width="28" height="28" alt="GOR MARKETING">
+      <span>GOR <span class="logo-gold">MARKETING</span></span>
+    </a>
+    <div class="side-quick-actions">
+      <a href="tel:0525155598" class="quick-pill">📞 052-515-5598</a>
+      <a href="calculator-showcase.html" class="quick-pill pink">🧮 מחשבון ROI</a>
+      <a href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%97%D7%97" target="_blank" rel="noopener noreferrer" class="quick-wa">💬 וואטסאפ ישיר לאיגור</a>
+    </div>
+    <div class="side-group">
+      <div class="side-label">9 החלונות בספירלה</div>
+      <button class="side-btn active" onclick="goToWin(0)"><span>01. דף הבית 360°</span><span>←</span></button>
+      <button class="side-btn" onclick="goToWin(1)"><span>02. בניית אתרים</span><span>←</span></button>
+      <button class="side-btn" onclick="goToWin(2)"><span>03. קידום SEO &amp; GEO</span><span>←</span></button>
+      <button class="side-btn" onclick="goToWin(3)"><span>04. Google &amp; Meta Ads</span><span>←</span></button>
+      <button class="side-btn" onclick="goToWin(4)"><span>05. סוכני AI ו-WhatsApp</span><span>←</span></button>
+      <button class="side-btn" onclick="goToWin(5)"><span>06. מערכות SaaS</span><span>←</span></button>
+      <button class="side-btn" onclick="goToWin(6)"><span>07. מחשבון ROI ולקוחות</span><span>←</span></button>
+      <button class="side-btn" onclick="goToWin(7)"><span>08. חוות דעת 5.0★</span><span>←</span></button>
+      <button class="side-btn" onclick="goToWin(8)"><span>09. אודות ויצירת קשר</span><span>←</span></button>
+    </div>
+    <div class="side-group">
+      <div class="side-label">עמודים ומאמרים</div>
+      <a class="side-link" href="websites.html"><span>בניית אתרים ודפי נחיתה</span><span>↗</span></a>
+      <a class="side-link" href="seo-guide.html"><span>מדריך SEO המלא 2026</span><span>↗</span></a>
+      <a class="side-link" href="sem-guide.html"><span>מדריך Google Ads</span><span>↗</span></a>
+      <a class="side-link" href="apps.html"><span>פורטפוליו מערכות SaaS</span><span>↗</span></a>
+      <a class="side-link" href="case-studies.html"><span>מקרי בוחן ותוצאות</span><span>↗</span></a>
+      <a class="side-link" href="about.html"><span>אודות איגור גורלקין</span><span>↗</span></a>
+      <a class="side-link" href="articles/index.html" style="color:#f0abfc;"><span>כל 23 המדריכים והמאמרים</span><span>★</span></a>
+      <a class="side-link" href="sitemap.html"><span>מפת אתר • נגישות AA</span><span>↗</span></a>
+    </div>
+  </aside>
+
+  <button class="mobile-menu-fab" onclick="document.getElementById('sideHud').classList.toggle('mobile-open')">☰ תפריט ניווט</button>
+  <div class="hud-logo-bar" id="bottomLogoBar"></div>
+
+  <script>
+    (function() {
+      var universe = document.getElementById('spiralUniverse');
+      var windows = Array.prototype.slice.call(document.querySelectorAll('.spiral-window'));
+      var sideBtns = Array.prototype.slice.call(document.querySelectorAll('.side-btn'));
+      var layer = document.getElementById('scatteredLogosLayer');
+      var bottomBar = document.getElementById('bottomLogoBar');
+
+      var icons = [
+        '<svg width="19" height="19" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.7 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.6c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.6-5.2 3.6-8.8z"/><path fill="#34A853" d="M12 24c3.3 0 6.1-1.1 8.1-3l-3.9-3c-1.1.7-2.5 1.2-4.2 1.2-3.2 0-6-2.2-7-5.1H1v3.1C3 21.2 7.2 24 12 24z"/><path fill="#FBBC05" d="M5 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V6.8H1C.4 8.4 0 10.1 0 12s.4 3.6 1 5.2l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.7 1.8l3.5-3.5C18.1 1.1 15.3 0 12 0 7.2 0 3 2.8 1 6.8l4 3.1c1-2.9 3.8-5.1 7-5.1z"/></svg>',
+        '<svg width="19" height="19" viewBox="0 0 24 24" fill="#ef4444"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
+        '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><path d="M12 12c-2-2.7-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.3 6-4zm0 0c2 2.7 4 4 6 4a4 4 0 1 0 0-8c-2 0-4 1.3-6 4z"/></svg>',
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>',
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fb7185"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.7V9.5a6.3 6.3 0 1 0 5.4 6.2V8.8a8.2 8.2 0 0 0 4.8 1.5V6.9c-.3 0-.7-.1-1-.2z"/></svg>',
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="#34d399"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>',
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="#38bdf8"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>',
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.2"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg>',
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>'
+      ];
+
+      var barLogos = [];
+      for (var b = 0; b < windows.length; b++) {
+        var btn = document.createElement('button');
+        btn.className = 'bar-logo-btn' + (b === 0 ? ' active' : '');
+        btn.innerHTML = icons[b % icons.length];
+        btn.setAttribute('aria-label', 'חלון ' + (b + 1));
+        (function(idx){ btn.onclick = function(){ goToWin(idx); }; })(b);
+        bottomBar.appendChild(btn);
+        barLogos.push(btn);
+      }
+
+      var orbPalette = [
+        { border: '#f472b6', glow: 'rgba(244, 114, 182, 0.45)' },
+        { border: '#fbbf24', glow: 'rgba(251, 191, 36, 0.45)' },
+        { border: '#38bdf8', glow: 'rgba(56, 189, 248, 0.45)' },
+        { border: '#fb7185', glow: 'rgba(251, 113, 133, 0.45)' },
+        { border: '#c084fc', glow: 'rgba(192, 132, 252, 0.45)' },
+        { border: '#34d399', glow: 'rgba(52, 211, 153, 0.45)' }
+      ];
+      var orbs = [];
+      var rowOffsets = [-310, -155, 0, 155, 310];
+      for (var g = 0; g < windows.length - 1; g++) {
+        var corridorSlot = g + 0.5;
+        for (var r = 0; r < 11; r++) {
+          var k = g * 11 + r;
+          var pal = orbPalette[k % orbPalette.length];
+          var el = document.createElement('div');
+          el.className = 'mini-logo-orb';
+          el.style.setProperty('--orb-border', pal.border);
+          el.style.setProperty('--orb-glow', pal.glow);
+          el.innerHTML = icons[k % icons.length];
+          layer.appendChild(el);
+          orbs.push({
+            el: el,
+            slot: corridorSlot + ((r % 3 - 1) * 0.08),
+            rowY: rowOffsets[r % 5] + ((k * 17) % 44 - 22),
+            sideDir: (r % 2 === 0 ? 1 : -1),
+            lanePhase: r * 0.62,
+            depthJitter: ((k * 31) % 180) - 90
+          });
+        }
+      }
+
+      var total = windows.length;
+      var targetIdx = 0, currentIdx = 0, mx = 0, my = 0;
+
+      window.addEventListener('mousemove', function(e) {
+        mx = (e.clientX / window.innerWidth - 0.5) * 2;
+        my = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+
+      function onScroll() {
+        var maxScroll = universe.offsetHeight - window.innerHeight;
+        if (maxScroll <= 0) return;
+        targetIdx = Math.max(0, Math.min(1, window.scrollY / maxScroll)) * (total - 1);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      window.goToWin = function(idx) {
+        var maxScroll = universe.offsetHeight - window.innerHeight;
+        window.scrollTo({ top: (idx / (total - 1)) * maxScroll, behavior: 'smooth' });
+      };
+
+      windows.forEach(function(win, i) {
+        win.addEventListener('click', function(e) {
+          if (e.target.closest('a, input, select, button')) return;
+          window.goToWin(i);
+        });
+      });
+
+      function tick() {
+        currentIdx += (targetIdx - currentIdx) * 0.08;
+        var closest = Math.round(currentIdx);
+        var time = Date.now() * 0.0007;
+        var fullSpreadX = Math.max(360, window.innerWidth * 0.46);
+
+        windows.forEach(function(win, i) {
+          var diff = i - currentIdx;
+          var va = diff * 0.98;
+          var x = Math.sin(va) * (window.innerWidth < 768 ? 220 : 600) + mx * 14;
+          var y = diff * 410 + my * 10;
+          var z = -Math.abs(diff) * 980;
+          var ry = -Math.sin(va) * 30;
+          var rz = diff * 6;
+          var scale = Math.max(0.35, 1 - Math.abs(diff) * 0.24);
+          var op = Math.max(0.02, 1 - Math.abs(diff) * 0.48);
+          var blur = Math.abs(diff) < 0.26 ? 0 : Math.min(8, Math.abs(diff) * 3);
+
+          win.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(1) + 'deg) rotateZ(' + rz.toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
+          win.style.opacity = op.toFixed(3);
+          win.style.filter = blur > 0.2 ? 'blur(' + blur.toFixed(1) + 'px)' : 'none';
+          win.style.zIndex = Math.round(100 - Math.abs(diff) * 12);
+          win.classList.toggle('is-front', i === closest);
+        });
+
+        orbs.forEach(function(o) {
+          var diff = o.slot - currentIdx;
+          var sweepAngle = diff * 2.4 + o.lanePhase + time * 0.45;
+          var ox = Math.sin(sweepAngle) * fullSpreadX * o.sideDir - mx * 18;
+          var oy = diff * 410 + o.rowY + Math.cos(sweepAngle) * 32;
+          var oz = -Math.abs(diff) * 740 + Math.cos(sweepAngle) * 180 + o.depthJitter;
+          var oScale = Math.max(0.4, 1.05 - Math.abs(diff) * 0.2);
+          var oOp = Math.max(0.03, 1 - Math.abs(diff) * 0.46);
+
+          o.el.style.transform = 'translate3d(' + ox.toFixed(1) + 'px,' + oy.toFixed(1) + 'px,' + oz.toFixed(1) + 'px) scale(' + oScale.toFixed(2) + ')';
+          o.el.style.opacity = oOp.toFixed(2);
+          o.el.style.zIndex = Math.round(88 - Math.abs(diff) * 12);
+        });
+
+        sideBtns.forEach(function(b, i) { b.classList.toggle('active', i === closest); });
+        barLogos.forEach(function(b, i) { b.classList.toggle('active', i === closest); });
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+
+  <!-- Deferred Core & Accessibility Scripts -->
+  <script>
+    (function() {
+      var loaded = false;
+      function loadDeferredScripts() {
+        if (loaded) return;
+        loaded = true;
+        var s1 = document.createElement('script'); s1.src = 'script.min.js?v=139_clean'; s1.defer = true; document.body.appendChild(s1);
+        var s2 = document.createElement('script'); s2.src = 'assets/a11y.js?v=20260918_02docked_v1'; s2.defer = true; document.body.appendChild(s2);
+      }
+      ['touchstart', 'scroll', 'mousemove', 'keydown'].forEach(function(evt) {
+        window.addEventListener(evt, loadDeferredScripts, { passive: true, once: true });
+      });
+      if ('requestIdleCallback' in window) { requestIdleCallback(loadDeferredScripts, { timeout: 4500 }); }
+      else { window.addEventListener('load', function() { setTimeout(loadDeferredScripts, 1500); }); }
+    })();
+  </script>
+</body>
+</html>
